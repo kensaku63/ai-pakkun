@@ -1,0 +1,28 @@
+name: default
+description: "AIパクくん2.3 marketing RAG and creative production agent"
+config:
+  packages:
+    pip:
+      - google-genai
+      - lancedb
+      - anthropic
+      - openai
+      - pandas
+      - pyyaml
+      - requests
+      - scikit-learn
+  networking:
+    type: unrestricted
+  env:
+    - name: OPENAI_API_KEY
+      purpose: Image2 / OpenAI media generation and review workflows
+    - name: GEMINI_API_KEY
+      purpose: Gemini embeddings, OCR, script generation, and review workflows
+    - name: ANTHROPIC_API_KEY
+      purpose: Claude-based product analysis and hypothesis generation workflows
+    - name: DPRO_API_KEY
+      purpose: DPro bridge access when a local provider exposes it
+    - name: FISH_AUDIO_API_KEY
+      purpose: Short ad text-to-speech workflows
+    - name: FISH_AUDIO_REFERENCE_ID
+      purpose: Private Fish Audio voice reference for short ad text-to-speech workflows

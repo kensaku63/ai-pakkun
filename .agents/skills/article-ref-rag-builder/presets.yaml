@@ -1,0 +1,138 @@
+# article-ref-rag-builder プリセット
+# 参考記事ソース別の取得方法・OCRモデル・embed モデルを宣言。
+# 新ソース追加時はこの YAML にエントリ追加するだけ（コードに分岐を書かない）。
+
+models:
+  ocr_vision: "gemini-3-pro-preview"     # 推論力高い Vision モデル（日本語OCR・コンテキスト推論）
+  embedding: "gemini-embedding-2"         # Embedding 2 / 3072次元
+  embedding_dim: 3072
+
+ocr:
+  prompt_language: "ja"                   # 契約4：日本語必須
+  include_context_in_prompt: true         # 契約4：コンテキスト・意図・目的を含む
+  preserve_layout_order: true             # 上から下、左から右の自然な読み順
+  call_interval_sec: 0.7                  # レート制限対応
+
+embed:
+  call_interval_sec: 0.4
+  retry_max: 3
+
+production_gate:
+  reference_article_lp_min_count: 1
+  require_media_text_coverage: true
+  stop_on_unprocessed_media: true
+  stop_on_ocr_fail: true
+  required_outputs:
+    - blocks_with_ocr.json
+    - chunks.json
+    - block_sequence_template.yaml
+    - sales_technique_report.md
+    - coverage_report.json
+  modalities:
+    - text
+    - image_ocr
+    - gif_ocr
+    - video_ocr
+    - video_transcript
+
+sources:
+  # Squad beyond preview URL（デモ記事LP・デモ記事LP など）
+  squad-beyond-preview:
+    html_format: server-side-rendered
+    image_attribute: data-src             # lazy load 対応：実URLは data-src に格納
+    placeholder_pattern: "lazy.png"       # 除外する placeholder
+    user_agent: "Mozilla/5.0 article-ref-rag-builder/1.0"
+    timeout_sec: 30
+
+  # Squad beyond MCP 経由（自社運用記事LPを ab_test 配信用URLではなく公式APIで取得）
+  squad-beyond-mcp:
+    html_format: api-mcp                  # mcp__...getArticleHtml(article_uid) 経由
+    image_attribute: data-src             # Squad Beyond は lazy load 共通
+    placeholder_pattern: "lazy.png"
+    notes: "MCP getArticleHtml で取得。ab_test単位で listAbTestDailyReports / getBranchOperationContext / getBranchOperationReports からパフォーマンスメタも取得可能（own-articles-v1 RAG 用途）"
+
+  # 一般 HTML LP
+  generic-html:
+    html_format: server-side-rendered
+    image_attribute: src
+    user_agent: "Mozilla/5.0 article-ref-rag-builder/1.0"
+    timeout_sec: 30
+
+  # 動画/GIF を含むメディアサイト（将来拡張）
+  media-with-video:
+    html_format: server-side-rendered
+    image_attribute: data-src
+    extract_video_frames: true            # 動画は秒単位でフレーム抽出してOCR
+    extract_gif_frames: true              # GIFは1〜3フレーム抽出
+    frame_interval_sec: 2.0
+
+  # 競合 LP（オーナー直接指定の URL。契約1で必ず承認確認）
+  competitor-direct-url:
+    html_format: server-side-rendered
+    image_attribute: data-src             # data-src フォールバック src
+    requires_owner_approval: true         # 契約1
+    user_agent: "Mozilla/5.0 article-ref-rag-builder/1.0"
+    timeout_sec: 30
+    notes: "オーナーから受領した競合記事LPのURL。AskUserQuestion で必ず承認確認"
+
+  # DPro 売れ記事（cost_difference 上位の transition_url を選定）
+  dpro-winning-article:
+    html_format: api-mcp
+    api: "mcp__<redacted_uuid>__read_transition_url_text_content_api_v1_transition_urls"
+    sections_api: "mcp__<redacted_uuid>__read_transition_url_sections_api_v1_transition_urls_sect"
+    selection_criteria:
+      min_cost: 500000
+      sort_by: cost_difference
+      direction: desc
+    requires_owner_approval: true         # 契約1：候補から選定はオーナー判断
+    notes: "DPro MCP で transition_url の HTML+OCR を取得。Skill 2 の good_segments と組み合わせ可能"
+
+# 構造テンプレ抽出（block sequence pattern）
+structure_template:
+  block_sequence_min_length: 8
+  abstraction_levels:
+    - function          # Lv.1 機能（block_typeレベル）
+    - category-belief   # Lv.2 カテゴリ信念（section レベル）
+    - worldview-belief  # Lv.3 世界観信念（記事全体のメッセージ）
+  transition_role_taxonomy:
+    - 不安喚起
+    - 否定共感
+    - 解決策提示
+    - 権威付け
+    - 数字訴求
+    - 限定オファー
+    - 社会的証明
+    - CTA
+  required_analysis_fields:
+    - sales_technique
+    - belief_shift_role
+    - cta_repetition_position
+    - image_copy_role
+    - gif_copy_role
+    - video_copy_role
+
+# Notion DB4-v2 投入（ブロック単位 RAG）
+notion:
+  db4_v2_data_source_id: "<redacted_uuid>"
+  bulk_insert_skill: "notion-bulk-insert"
+  preset_db4_v2: "example_agent-demo-loop-db4-v2"
+
+# 用途別プロジェクト適用例
+projects:
+  demo-article-lp:
+    source_preset: "squad-beyond-mcp"
+    folder_id: "<redacted_folder_id>"
+    folder_uid: "<redacted_folder_uid>"
+    folder_name: "demo-folder"
+    ab_test_uid: "<redacted_ab_test_uid>"
+    ab_test_title: "demo-ab-test"
+    article_uid: "<redacted_article_id>"
+    article_memo: "demo article memo"
+    raw_html_path: "source/demo/raw.html"
+    blocks_path: "source/demo_blocks.json"
+    images_dir: "assets/demo/images"
+    embeddings_dir: "embeddings/demo"
+    performance_path: "source/demo_performance.json"
+    vector_id_prefix: "demo-article"
+    performance_lookback_days: 30
+    notes: "配布用の架空例。実article_uid、実ABテスト名、実folder情報は含めない。"

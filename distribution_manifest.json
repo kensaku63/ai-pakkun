@@ -1,0 +1,1051 @@
+{
+  "package": "ai-pakkun-2.3-family-distribution",
+  "generated_at": "2026-05-28T02:25:09.306074+00:00",
+  "policy": {
+    "build_mode": "manifest_allowlist",
+    "excluded": [
+      ".claude",
+      ".git",
+      ".marag",
+      ".pytest_cache",
+      ".ruff_cache",
+      ".venv",
+      ".vercel",
+      "build",
+      "deliverables",
+      "delivery",
+      "dist",
+      "htmlcov",
+      "node_modules",
+      "output",
+      "outputs",
+      "private_sources",
+      "tmp"
+    ],
+    "docs_excluded": [
+      "docs/documentation.md",
+      "docs/dpro_legacy_reingest_audit_20260525.md",
+      "docs/dpro_mcp_connection_report_2026-05-04.md",
+      "docs/herozz_sns16_manga_lp_os.md",
+      "docs/meta_ads_browser_handoff_2026-05-10.md",
+      "docs/meta_ads_submission_mcp_setup_2026-05-10.md",
+      "docs/strategy_wall_bounce_mode_design.md",
+      "docs/worktree_cleanup_inventory_20260525.md",
+      "docs/worktree_inventory.md"
+    ],
+    "env_policy": "real .env files are not copied; config/env.*.example files are placeholders"
+  },
+  "file_count": 248,
+  "payload_file_count": 248,
+  "metadata_file_count": 3,
+  "package_file_count": 251,
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "832a9b1dad7345787081a2697bf58c3b413ae4e2798f799b9fa56232e74d6715"
+    },
+    {
+      "path": ".python-version",
+      "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "59beab3adbe1d9ed698dbb4191c059ccdcf145c8407016e9cf1a8a404f2c94a2"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "8c1ce4cc7983c9ffae0d53394fe77b839240cec127dd42f6882c3ff348504f8c"
+    },
+    {
+      "path": "README.md",
+      "sha256": "ec1277c76cdc275218cdca91e1ccdf5b475a221eb4091aad66fe75608dc43056"
+    },
+    {
+      "path": "START_HERE.md",
+      "sha256": "a253b1ac393c813ac127cfb7bcf4571e526ec73f03fa90377dd1864e9e0cef19"
+    },
+    {
+      "path": "api/index.py",
+      "sha256": "436f371199e7031a4fa4a7d3ee4b2b1e196537f442074a1818b72cc4e1aab7c7"
+    },
+    {
+      "path": "config/env.fake-smoke.example",
+      "sha256": "153a2ab6ed04b862432be10bb988b9c92c75f3a6feb36b452b8b4d669e4cf4bf"
+    },
+    {
+      "path": "config/env.production.example",
+      "sha256": "a13bd64b5a9df87c8b89f30e2ab3ae7678cbea0715193d5a9fdc20487fee4576"
+    },
+    {
+      "path": "docs/acceptance_check.md",
+      "sha256": "fdf73f32ef1aa5c55ad2ad3f425cd77ca57e26ed498a36ba34cad0b457337556"
+    },
+    {
+      "path": "docs/acceptance_criteria.md",
+      "sha256": "407dabbc97dd0771c0070030d8fca36ae02f15d82a1e6563a3d399c7e71fe45d"
+    },
+    {
+      "path": "docs/adapters.md",
+      "sha256": "00f5ae2b396b41e1c5bc32cff45c5bed3246ffa79e753e7dd2009eedfde0fd13"
+    },
+    {
+      "path": "docs/agent_operating_doctrine.md",
+      "sha256": "ca93b872b1bb952b331cdb7d4a9fc88fa912fb99018b7636e61d3f9d8f68d938"
+    },
+    {
+      "path": "docs/current_state.md",
+      "sha256": "4a64952aed2c92dcf7d43844071eb36591e320a99e34640340b29c6dce38dfc8"
+    },
+    {
+      "path": "docs/distribution_knowledge.md",
+      "sha256": "8b234ba7dc42db3d3b55fe96ee9570bcfc25b143d6e5a1bf952843417506b446"
+    },
+    {
+      "path": "docs/distribution_run_log.md",
+      "sha256": "e6a190b5a34b33929cd18d6ce4ec9a22c368b5ba62b3911f33f4e2c606de9052"
+    },
+    {
+      "path": ".agents/skills/market-analysis-rag-builder/references/dpro_first_ad_strategy_gate.md",
+      "sha256": "0bd9d495af65122cbad72d4405c639c97a8170dea15ca55c50bd9e3782d6a5c7"
+    },
+    {
+      "path": "docs/goal.md",
+      "sha256": "b4c17b4d10e2099a3bafd96a643ca604e2876feffb2db737b173c5b6f6c82cb6"
+    },
+    {
+      "path": ".agents/skills/paku-sales-writing/references/gpt55_editorial_review_gate.md",
+      "sha256": "c30ed9a0d94610ce36db7340f05d95aea913caa5412d4b6c4b3049eded959f0d"
+    },
+    {
+      "path": "docs/gui_custom_instruction_ja.md",
+      "sha256": "d176ac366d4b8e42daea2c3043235f07d630ff95261829df5b0fedb988fd670a"
+    },
+    {
+      "path": "docs/implement.md",
+      "sha256": "f3025b8bbaf3967dc43d0e687844e1a912d1946e63cff08c3965e27a2f439ecf"
+    },
+    {
+      "path": ".agents/skills/lp-image-optimizer/references/lp_visual_generation_rules.md",
+      "sha256": "a7990bb2ba473ec35888b907d3361bdb72da8bc0a899d8ee724c4a5d94de3743"
+    },
+    {
+      "path": ".agents/skills/session-closeout/references/manga_lp_feedback_learning_playbook.md",
+      "sha256": "17e66fd9c9d0989444dfbb519103fb3dccef087b03b1a24e51ca5ae4df6ea0cf"
+    },
+    {
+      "path": ".agents/skills/manga-lp-orchestrator/references/manga_lp_generation_knowledge.md",
+      "sha256": "aaf7b93b784527270cce3f7f885c1ca8fde181935d53fa0bb37ae90617a35bbc"
+    },
+    {
+      "path": ".agents/skills/session-closeout/references/manga_lp_learning_curation_runbook.md",
+      "sha256": "b0812d89f3b4be5366a7d475f4e628bb0e9aeb7705a562813b4f119252a63967"
+    },
+    {
+      "path": ".agents/skills/session-closeout/references/manga_lp_learning_harvest_runbook.md",
+      "sha256": "8bba796e404c74d3bd11021a05099519d2e217bec1ef998bfc912a7d4d1e9862"
+    },
+    {
+      "path": ".agents/skills/session-closeout/references/manga_lp_learning_promote_ingest_runbook.md",
+      "sha256": "d767571da82fa0198f1f12e7abeb3494ee4b22c13c3aaa8851815b2c6a4be6f4"
+    },
+    {
+      "path": ".agents/skills/manga-lp-orchestrator/references/manga_lp_learning_rag_design.md",
+      "sha256": "06fb6e16fa61fa25711a36002fc26690819729ce66cc901ae0f881ec1e3a28d6"
+    },
+    {
+      "path": ".agents/skills/manga-lp-orchestrator/references/manga_lp_script_excellence_rubric.md",
+      "sha256": "c1d01f00d2c9e608c40dd1b527a8393eea538cb2191c87c0c9725c59467e086c"
+    },
+    {
+      "path": ".agents/skills/manga-lp-self-refine/references/manga_lp_self_refine_contract.md",
+      "sha256": "a6753e319a87d9f8a3f40504083afe8ece6137a5723d8d7734cfb9c1dc58e2b5"
+    },
+    {
+      "path": ".agents/skills/review-manga-lp/references/manga_lp_silent_panel_intent_audit_prompt.md",
+      "sha256": "3a8e40cdea7f83a8a43eeddf074e016e2d9cbfe1fb6a45c71e4cc95bd7257669"
+    },
+    {
+      "path": ".agents/skills/market-analysis-rag-builder/references/marketing_strategy_rag_connection.md",
+      "sha256": "8b056b228d7d0649b94eccc8748d684903f8467296a9663bd499c39b941fe060"
+    },
+    {
+      "path": "docs/mcp_schemas.md",
+      "sha256": "de269a9002e6f48cf7fc4740ea9461260ab7d84dafb2d1976e5d979b0d62883b"
+    },
+    {
+      "path": "docs/operating_principles.md",
+      "sha256": "eea56bf651cf9e58b62be1568cfb7bd69c0eac27e7f2f6e7c247c79038deb3ed"
+    },
+    {
+      "path": ".agents/skills/owned-asset-rag-builder/references/owned_asset_rag_playbook.md",
+      "sha256": "69c5d4a3cf0226da9a8819416b6802cd94390f59f9dc2c91349b9f8ecac64751"
+    },
+    {
+      "path": "docs/plans.md",
+      "sha256": "28f29ccd9e7ef096aeb1c48c17383ee208019969d198929642b82aa3a6301889"
+    },
+    {
+      "path": "docs/product_spec.md",
+      "sha256": "320433ff4f3437ef99a0d5cee50837b9de34ca93fc6b2cb772029c28d3923b2d"
+    },
+    {
+      "path": "docs/release_checklist.md",
+      "sha256": "6be26e4fcb3f8540b4b437d252a31fedb0c4f19020d9e9e070d85567c0c76fcb"
+    },
+    {
+      "path": "docs/release_notes_v0.1.0.md",
+      "sha256": "7da59c00ff9fd1c4aa6e9d22108b4ddaa9d5b8785bb72712a26bcf410cb6c671"
+    },
+    {
+      "path": "docs/request_templates.md",
+      "sha256": "b66d2d0d72177fa48ae538d5df020d19ea3c627947dfa3848ffdcf93ea249bf9"
+    },
+    {
+      "path": "docs/skills_index.md",
+      "sha256": "0750b13de0d84672127378bff3b09e9c22dedcdfffd6f777ceba0f1120071f72"
+    },
+    {
+      "path": ".agents/skills/squad-beyond-draft-uploader/references/squad_beyond_mcp_upload_runbook.md",
+      "sha256": "9b68722fd38cddcd7c3ad5df843a231b022d905bec75f77fd3d7298f3c07c65c"
+    },
+    {
+      "path": "docs/work_intake_gate_dry_run.md",
+      "sha256": "6f51d15763f1b49aa7047636ca381e46e49e2c8f176ba8d05c4aba401ebe0007"
+    },
+    {
+      "path": "glossary.md",
+      "sha256": "7e7b440c13a607f1706400ced98bb1c5a97311338f786bd564074b65b3005a86"
+    },
+    {
+      "path": "prompts/first_run_prompt.md",
+      "sha256": "ab8af5d89c19d79388e9f03ea0f8f484c231a3f4b8d8a04ac51718d44d63959a"
+    },
+    {
+      "path": "prompts/gui_custom_instruction_ja.md",
+      "sha256": "cca2600b31586134d75d84533c53a3e9c5423d5ed9216eb2b2f02fdcd9fd063e"
+    },
+    {
+      "path": "public/index.html",
+      "sha256": "f661d4c0da144ff58253f7f110e7a432eb7a985670a5cbcb8b06ac1194a5bc74"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "98f34e6bb819baed2c856c146e3e99acfe808273dc3a37be2cff42562fff7c4b"
+    },
+    {
+      "path": "scripts/smoke_fake_rag.sh",
+      "sha256": "8505f778277794e3f53e08c561e6f995b83fcd5863710c0cf3cd8edf31915806"
+    },
+    {
+      "path": "setup.md",
+      "sha256": "b9e8dfe3bd91d73af4f9bb95618f2498bd722943825ccab850377199ab2acf45"
+    },
+    {
+      "path": ".agents/skills/article-lp-agent-orchestrator/SKILL.md",
+      "sha256": "0ea79877ef19e3c57404c6e75193f0733fbc0441f7c52bbcc1772f34c465f9b6"
+    },
+    {
+      "path": ".agents/skills/article-lp-agent-orchestrator/references/agents/article-architect.md",
+      "sha256": "373da54a45d69b5f8dd94558c56c1b8c33d55e690accc9d5b3ee0200bf3fef00"
+    },
+    {
+      "path": ".agents/skills/article-lp-agent-orchestrator/references/agents/cmo-orchestrator.md",
+      "sha256": "c2ccf846b1a87e3864bcfd350ff2fc9b1d358213cc61b7554b37010e80fddcb0"
+    },
+    {
+      "path": ".agents/skills/article-lp-agent-orchestrator/references/agents/html-css-implementer.md",
+      "sha256": "68839a5fb6ca9c053d94c9985662f4b548356bd6d6fa1323d34294b0e61f4844"
+    },
+    {
+      "path": ".agents/skills/article-lp-agent-orchestrator/references/agents/market-demand-strategist.md",
+      "sha256": "63f3c98c6566713b9392925451630bf38b1e0abdb607a2fc29ef0642bce675a9"
+    },
+    {
+      "path": ".agents/skills/article-lp-agent-orchestrator/references/agents/n1-concept-strategist.md",
+      "sha256": "5c974afd02a412836e123b918127fa959317a08ad27c47e6715ce83d02eac055"
+    },
+    {
+      "path": ".agents/skills/article-lp-agent-orchestrator/references/agents/qa-inspector.md",
+      "sha256": "ed5a2a777b867967c843e92759e9c6f314fe5e97be1de796d62125959904a522"
+    },
+    {
+      "path": ".agents/skills/article-lp-agent-orchestrator/references/agents/rag-strategist.md",
+      "sha256": "bf33a648e486dd1e184064410e5908c97d9d9757cc84f1e1d7fa33384c85bf28"
+    },
+    {
+      "path": ".agents/skills/article-lp-agent-orchestrator/references/agents/reference-analyst.md",
+      "sha256": "db21b14fd84c393de03d21a22bf7fb63c74297c383f261881cbf6905d1febf42"
+    },
+    {
+      "path": ".agents/skills/article-lp-agent-orchestrator/references/agents/sales-writer.md",
+      "sha256": "7984d9fbe870f4f79c26982639cc7d00412313ff12c3bc3d440be7aa55783f07"
+    },
+    {
+      "path": ".agents/skills/article-lp-agent-orchestrator/references/agents/visual-director.md",
+      "sha256": "8e7da01efdee81cfcb71cc71c66687e8a06232a33041d70700501d25a067b692"
+    },
+    {
+      "path": ".agents/skills/article-lp-agent-orchestrator/references/handoff_contracts/article_lp_orchestration_contracts.json",
+      "sha256": "5760851594ddb3c5e849763c46dd065c593d16576944c9db62851cb3798446dd"
+    },
+    {
+      "path": ".agents/skills/article-lp-agent-orchestrator/references/qa_gates.md",
+      "sha256": "3cedf59f08b4d73d1e3d42b156dd0ce27cedd1ef29bb062706c4c00c04c65302"
+    },
+    {
+      "path": ".agents/skills/article-ref-rag-builder/SKILL.md",
+      "sha256": "4317cff2fa2a824d52b095e0a194407248936a5f78311d6de7848f3e7f745921"
+    },
+    {
+      "path": ".agents/skills/article-ref-rag-builder/presets.yaml",
+      "sha256": "bd5ae79bd9b57ab747811cfc1fe99fd71d1892e427e6484d450330f8cdcf7c08"
+    },
+    {
+      "path": ".agents/skills/article-ref-rag-builder/scripts/dpro_winning_articles.py",
+      "sha256": "e52420be1a5de7c78373c1ed459718ec23b6f01436b1b003aadadd65d9abf229"
+    },
+    {
+      "path": ".agents/skills/article-ref-rag-builder/scripts/embed_blocks.py",
+      "sha256": "e3881f08adea19761bba9fed4721e97c60eb176a06e9b645cdb5131dcea1d730"
+    },
+    {
+      "path": ".agents/skills/article-ref-rag-builder/scripts/emit_template_yaml.py",
+      "sha256": "be64119b5891ae4c88b7eebcda66890bf7734f735e6d74f0dd393a605748a6e2"
+    },
+    {
+      "path": ".agents/skills/article-ref-rag-builder/scripts/extract_structure_template.py",
+      "sha256": "f10ecaa4696dcf40c09111f3c60aff4e925f0a50f11501744b20ea589580c2cf"
+    },
+    {
+      "path": ".agents/skills/article-ref-rag-builder/scripts/fetch_images.py",
+      "sha256": "2044f088368dd8e220e446fb432223c60decdfb0ea38dfe72059c2272542d350"
+    },
+    {
+      "path": ".agents/skills/article-ref-rag-builder/scripts/ocr_images.py",
+      "sha256": "60d216aa0db7741b3af5121abe2512a7b6bdb63d44d09e1661697d0150fd828a"
+    },
+    {
+      "path": ".agents/skills/article-ref-rag-builder/scripts/select_article_source.py",
+      "sha256": "daa666805b887f5cf6a28ddcffcc1ef3324406ab1bc908ff1b64e06cf4ba4fbd"
+    },
+    {
+      "path": ".agents/skills/article-ref-rag-builder/scripts/update_blocks_with_ocr.py",
+      "sha256": "7274e0773e30264a1986327497374e2a1b703a039c1eabfb378704e18199e53c"
+    },
+    {
+      "path": ".agents/skills/banner-generator/SKILL.md",
+      "sha256": "72e0779e16947d6ee6ca2f6a96025978e812109b011eaa3b208f46e68a4917c1"
+    },
+    {
+      "path": ".agents/skills/banner-generator/examples/banner-hooks-taxonomy.md",
+      "sha256": "0473fcf91c7096b4d9172f7ccd24acbb707759889b39a676cd6e876384ec1ba1"
+    },
+    {
+      "path": ".agents/skills/banner-generator/examples/demo-banner-brief.md",
+      "sha256": "f578a3563ca55ee2825af9a8bceaca2193d658a5bf784cbe6356748395c100d8"
+    },
+    {
+      "path": ".agents/skills/banner-generator/scripts/build_brief.py",
+      "sha256": "3b2fabd6558dde69dceb0a8d8344a3f676b655f8ac104e72fd7f8b3d3a0ef2db"
+    },
+    {
+      "path": ".agents/skills/banner-generator/scripts/compose_prompts.py",
+      "sha256": "d637cb7fc7184d89890c11c8572ce6d3b95e3dc4e170001e5f23c274b2520d02"
+    },
+    {
+      "path": ".agents/skills/banner-generator/scripts/generate.py",
+      "sha256": "e334130a54da9ce744a001ed995cbdaea4bb54f98a2298d97c1618a5c4fdeb85"
+    },
+    {
+      "path": ".agents/skills/banner-generator/templates.yaml",
+      "sha256": "f9f8cd1df35375ae51e01673d64dc041ed44e18422a0b51a464f65c20231a782"
+    },
+    {
+      "path": ".agents/skills/gemini-manga-lp-script-prompt-director/SKILL.md",
+      "sha256": "75eb4db2ace6887405b2757874ac833d9788c9af34ac4411ac4ecd3c767e9c16"
+    },
+    {
+      "path": ".agents/skills/lp-image-optimizer/SKILL.md",
+      "sha256": "30503b06b6e9370a6077528022b55703e7c9d236b211b48214efc8b444916a47"
+    },
+    {
+      "path": ".agents/skills/lp-image-optimizer/presets.yaml",
+      "sha256": "3bb06501897592c88c0ac72c3d78a2370b744b32aba1c8c42d7c4ab34c005461"
+    },
+    {
+      "path": ".agents/skills/lp-image-optimizer/scripts/audit.py",
+      "sha256": "49a77aeae8dfd5223271b14be77794b6d636978609ee7a33577feb287debeb97"
+    },
+    {
+      "path": ".agents/skills/lp-image-optimizer/scripts/compress.py",
+      "sha256": "6d0933a8c01125dcd2dfe670b95c879d9b1bb003d064e8313e8f22c3441e3925"
+    },
+    {
+      "path": ".agents/skills/manga-lp-orchestrator/SKILL.md",
+      "sha256": "c05db0e5b05a38eab15776a0a06d2f59175fe32c86ca1bbac8f764f754a2ec20"
+    },
+    {
+      "path": ".agents/skills/manga-lp-orchestrator/agents/openai.yaml",
+      "sha256": "9adcc34dc2f9fd9579e661f85f2c48c6be2447b00ab5784bcd62297082826023"
+    },
+    {
+      "path": ".agents/skills/manga-lp-orchestrator/references/qa_gates.md",
+      "sha256": "4395bac601ff7242db1fd210de2f58ba8173cd23e9928ca9f61867b2957e8ba5"
+    },
+    {
+      "path": ".agents/skills/manga-lp-orchestrator/references/youtube_manga_script_patterns.md",
+      "sha256": "e8b000eaccd12517ea306d4534983b52cf2e800ac06f5913c3d673e56c097996"
+    },
+    {
+      "path": ".agents/skills/manga-lp-self-refine/SKILL.md",
+      "sha256": "000ae5e85127d98db88dcb5e73263fef08ac00d5de366fc368be033fd525f025"
+    },
+    {
+      "path": ".agents/skills/manga-lp-strategy-rebuild/SKILL.md",
+      "sha256": "537be38a6915bece24adbeb8fd3cb99cafa1f523da00d9083955000c829d255e"
+    },
+    {
+      "path": ".agents/skills/manga-lp-strategy-rebuild/agents/openai.yaml",
+      "sha256": "38fe6389a8317c391205f9d08a369eaba34e4ddb93338bf7ce9dd939150a4287"
+    },
+    {
+      "path": ".agents/skills/market-analysis-rag-builder/SKILL.md",
+      "sha256": "9daf71ab1fe909b59bd51845901ee78d9e05e9ec0b8795c968c2c53074292661"
+    },
+    {
+      "path": ".agents/skills/market-analysis-rag-builder/presets.yaml",
+      "sha256": "e37750e17b2b58fcd117875b59b95c26cca32a5ae113f75eb5a74293c0d327a9"
+    },
+    {
+      "path": ".agents/skills/market-analysis-rag-builder/scripts/dpro_full_scan.py",
+      "sha256": "192292abd6e1bc33462b0aeb5c97e1aa7871275ff8a994ae087818c4952e73b6"
+    },
+    {
+      "path": ".agents/skills/market-analysis-rag-builder/scripts/embed_dpro.py",
+      "sha256": "4b6a6769307734a3466ea57607c84dfb2ad8714c2ec8ef8205a19ab5719799f1"
+    },
+    {
+      "path": ".agents/skills/market-analysis-rag-builder/scripts/emit_segment_yaml.py",
+      "sha256": "c8506cca40d2db0f3956295a9f1fa879769bdd52e432887792de8e75a3c615f5"
+    },
+    {
+      "path": ".agents/skills/market-analysis-rag-builder/scripts/good_demand_segments.py",
+      "sha256": "dc357b80bcf6e39cb0b4f98486ee8e1b839c13e417e98175bee32bf396da1efe"
+    },
+    {
+      "path": ".agents/skills/market-analysis-rag-builder/scripts/positioning_map.py",
+      "sha256": "726a2b53df59d80cb60712ca99e6b5b0d996c99ff18e5a58f3d46ccacbec6aee"
+    },
+    {
+      "path": ".agents/skills/market-analysis-rag-builder/scripts/stp_segments.py",
+      "sha256": "e61edece10360861daa3c3fb906f6e109528d0169e9dc5dddc410c63cd0d0a04"
+    },
+    {
+      "path": ".agents/skills/market-analysis-rag-builder/scripts/tag_appeal_axes.py",
+      "sha256": "e93652ff2bcfcc0b9d3b4c7e682b1b4a682c572bff66dac8b884db037e733adc"
+    },
+    {
+      "path": ".agents/skills/n1-insight-strategy-refiner/SKILL.md",
+      "sha256": "427f95c9dcfb5e0f6450da5ccfc960abbe2026810477826e0ea60ae56be000f1"
+    },
+    {
+      "path": ".agents/skills/n1-insight-strategy-refiner/agents/openai.yaml",
+      "sha256": "97466bce569b374081ebc6ae8c3299ee5bdb7b8aa27725e3aff2d2cb40c2f52f"
+    },
+    {
+      "path": ".agents/skills/n1-insight-strategy-refiner/references/instinct-insight-rubric.md",
+      "sha256": "781a28e71464787cd6ac736a3dbdc0a1daeba91484014b78030c02eca932da61"
+    },
+    {
+      "path": ".agents/skills/n1-insight-strategy-refiner/references/n1-cognition-map.md",
+      "sha256": "bbac6ac21f7f6a08bb40e31a788444abf540b409d67871f308917a03277d1ce8"
+    },
+    {
+      "path": ".agents/skills/n1-insight-strategy-refiner/references/offer-objection-loop.md",
+      "sha256": "c6bf9edd65da4eabd61c135ed375ae996cf296c847d05a3925be220d514e5c6d"
+    },
+    {
+      "path": ".agents/skills/n1-insight-strategy-refiner/references/rag-output-schema.md",
+      "sha256": "ddbf14f2f57c98fe1698a737887776a08106787485cf4c2e88b084c5173ea25c"
+    },
+    {
+      "path": ".agents/skills/n1-insight-strategy-refiner/templates/insight_objection_map.json",
+      "sha256": "f5d4e0d6ac2d0d281eb9dfcff3f0b3091d479130dc8442235d01f842afa5e8b1"
+    },
+    {
+      "path": ".agents/skills/n1-insight-strategy-refiner/templates/n1_cognition_strategy.json",
+      "sha256": "9ddc59ecc3da1e64419ba1e3d3e6c52645c11495de6c288a3fbe0476cd3d711c"
+    },
+    {
+      "path": ".agents/skills/n1-insight-strategy-refiner/templates/rag_chunks_template.json",
+      "sha256": "865fdc956bbd4610dbf0d4886720ec17cf0f84da027b1c9249af9323ae4ff6ce"
+    },
+    {
+      "path": ".agents/skills/n1-insight-strategy-refiner/templates/strategy_pack_template.md",
+      "sha256": "7fdd53347fac43304d82761dfe81f0d36cd640bebec1ff0e6fdd192c1cb23d94"
+    },
+    {
+      "path": ".agents/skills/notion-bulk-insert/SKILL.md",
+      "sha256": "4b6d7758191d5a1a04ca3fb0cc65dfdc0f16b376917148e14b53e6c2f32ff543"
+    },
+    {
+      "path": ".agents/skills/notion-bulk-insert/presets.yaml",
+      "sha256": "10d180ff4c814745cf2416025b27cef96e81a165d11ef393734da43f487656e7"
+    },
+    {
+      "path": ".agents/skills/notion-bulk-insert/scripts/emit_pages.py",
+      "sha256": "8cd79fcb51f039ee09a33809f259d3faa91b583c629e4d03878831b41f9c199f"
+    },
+    {
+      "path": ".agents/skills/owned-asset-rag-builder/SKILL.md",
+      "sha256": "0326efa4a770c8220e43d4f8d3009f97f0ebaf7ad2e7e5082b684b8c796880bb"
+    },
+    {
+      "path": ".agents/skills/owned-asset-rag-builder/agents/openai.yaml",
+      "sha256": "d9031bef2f35f3596183da42d49a38b77d390039d74f770da164db9fc92ab8bb"
+    },
+    {
+      "path": ".agents/skills/owned-asset-rag-builder/references/creative_asset_schema.md",
+      "sha256": "b4edbe3aee2d9c8e9aff38df91dfada246274fefd4776b16579de2527c936d82"
+    },
+    {
+      "path": ".agents/skills/owned-asset-rag-builder/scripts/build_asset_manifest.py",
+      "sha256": "8403041878e8daa4a158d3d9032336b75ad0e029c60cab1524209cdfb3876039"
+    },
+    {
+      "path": ".agents/skills/paku-sales-writing/SKILL.md",
+      "sha256": "4046cf9c4a9b0d570beebf6fc59e20d388d9738c61e57ee92a50bdc45e8302ad"
+    },
+    {
+      "path": ".agents/skills/paku-sales-writing/agents/openai.yaml",
+      "sha256": "5549e231eef284a2b52257330746679bfab666f7cf59db57d79b78e8bdd2daa5"
+    },
+    {
+      "path": ".agents/skills/paku-sales-writing/references/pattern_taxonomy.json",
+      "sha256": "25a77495f6e0c07c61087fe0a5b98b237b570a63a5b397bd54919bb0ae10dfab"
+    },
+    {
+      "path": ".agents/skills/paku-sales-writing/references/privacy_and_claim_safety_report.md",
+      "sha256": "737574ccbda805b2179caeac3adb8a00a2e4a1d05fe6f0372bcbd42b2da70fe6"
+    },
+    {
+      "path": ".agents/skills/paku-sales-writing/references/prompt_pack.md",
+      "sha256": "cc6fe6794088171afa1c9aba68a5e9f7d9ef62ae521ab51d926a76a819aef75f"
+    },
+    {
+      "path": ".agents/skills/paku-sales-writing/references/qa_checklist.md",
+      "sha256": "9a9d108ada3304ac23be4a78448ab16fc122cd7b3d913d664f8e1bbc06a10686"
+    },
+    {
+      "path": ".agents/skills/paku-sales-writing/references/style_bible.md",
+      "sha256": "b178c5203bd7e35708f567ad4c635b544cecbd980393c46c142820f3b46999e4"
+    },
+    {
+      "path": ".agents/skills/product-analysis-rag-builder/SKILL.md",
+      "sha256": "c841621811b80099ae94b4e7faddafaf04eca517f0ca96c0196ac3da881b5e2b"
+    },
+    {
+      "path": ".agents/skills/product-analysis-rag-builder/presets.yaml",
+      "sha256": "e54b887a2f790ae870ebd609fc304ecdc1637e1546a1f52e505158242fe18db8"
+    },
+    {
+      "path": ".agents/skills/product-analysis-rag-builder/scripts/ask_research_sources.py",
+      "sha256": "1bd89f70be3fa2fa8d4f83bef03cd6f2c51c80ea31cd02a5da7a5cfaf012b599"
+    },
+    {
+      "path": ".agents/skills/product-analysis-rag-builder/scripts/build_product_chunks.py",
+      "sha256": "63031dae8ba3859ee32f66ea2cd3b8a141058b75a73c3a0d8955498b1ddf25c2"
+    },
+    {
+      "path": ".agents/skills/product-analysis-rag-builder/scripts/dpro_competitor_scan.py",
+      "sha256": "c65bf354be3f4f5438044b81da060513c939dcb6d5d587f0e22b24842af3b024"
+    },
+    {
+      "path": ".agents/skills/product-analysis-rag-builder/scripts/embed_chunks.py",
+      "sha256": "24907f29fecb857474646c682b9a99e2bf1dae21e0e5e7509f791609bb973792"
+    },
+    {
+      "path": ".agents/skills/product-analysis-rag-builder/scripts/emit_hypothesis.py",
+      "sha256": "8016981541701ef30f40627963daaaed6050fda2b8d8df90ea72cc67bfe9c8f5"
+    },
+    {
+      "path": ".agents/skills/product-analysis-rag-builder/scripts/extract_taxonomy13.py",
+      "sha256": "2ccb7b627e197600be27dd3386f8f9d209f537ce87f26533dca4174fe8c7091d"
+    },
+    {
+      "path": ".agents/skills/product-analysis-rag-builder/scripts/fetch_research_assets.py",
+      "sha256": "027fe50c2a4648987cd5e251d5672aeade9d501ec1890b74efd6837c237f3b88"
+    },
+    {
+      "path": ".agents/skills/review-manga-lp/SKILL.md",
+      "sha256": "34afd10f30f8978e9bd36f240453cf51eed4ea6eabea09afdd62f06f43cf20a2"
+    },
+    {
+      "path": ".agents/skills/review-manga-lp/references/prompt_contract.md",
+      "sha256": "a1ae42d6dea0a2ea881d7b8ab78cce6f56d36c2427d1a90dc9b1fe2be3db04b7"
+    },
+    {
+      "path": ".agents/skills/review-manga-lp/scripts/build_prompt.py",
+      "sha256": "457d162a55fbe7b4b9b638d61e4270da386d8953d254444bdeb3d62ef6d850ba"
+    },
+    {
+      "path": ".agents/skills/session-closeout/SKILL.md",
+      "sha256": "9dd079d4c6bb100223f826a3ee578488ba46c181ac6b972aa1befed987afec3e"
+    },
+    {
+      "path": ".agents/skills/short-ad-generator/SKILL.md",
+      "sha256": "a157b04b0416a7aae7e2880bd30bece1e0071e03813a292df728ef461c448959"
+    },
+    {
+      "path": ".agents/skills/short-ad-generator/agents/openai.yaml",
+      "sha256": "501405e3ea182d117ddc6462e69edb2bd5aa9b62c9373a24b38be09c1cdf1ab9"
+    },
+    {
+      "path": ".agents/skills/short-ad-generator/references/output_contracts.md",
+      "sha256": "701864666755ab0e697f652199d5d1661071dbdf9de4111bda675f89319cb0f6"
+    },
+    {
+      "path": ".agents/skills/short-ad-generator/references/platform_and_model_sources.md",
+      "sha256": "906fd6e6a4302ceb34c66ad91873acf6fc1783b260950e1a33747914e310b00c"
+    },
+    {
+      "path": ".agents/skills/short-ad-generator/scripts/build_brief.py",
+      "sha256": "1c99c2f9af4460133023788f82d05e80d844e772c0d2c9d3c9ef1f0430f11455"
+    },
+    {
+      "path": ".agents/skills/short-ad-generator/scripts/build_fish_audio_requests.py",
+      "sha256": "b32ab0aa7d6b89fce4cf325a4c1cd3d152984ae1dcc04638bd365ac871277b17"
+    },
+    {
+      "path": ".agents/skills/short-ad-generator/scripts/build_keyframe_i2v_plan.py",
+      "sha256": "afd853d641538d402c707f5df1b4cb6411b587a1535a2ac8e15f92c2430e9fbe"
+    },
+    {
+      "path": ".agents/skills/short-ad-generator/scripts/build_openai_media_requests.py",
+      "sha256": "de77264340c04852b2c7afd8048b80332ee9d653b6f958030c36ced36781b477"
+    },
+    {
+      "path": ".agents/skills/short-ad-generator/scripts/compose_scripts.py",
+      "sha256": "f8c2b18d581742ab92720193a6b5934d0064708c4be8dbbc339afabeae60b679"
+    },
+    {
+      "path": ".agents/skills/short-ad-generator/scripts/render_i2v_composite_ad.py",
+      "sha256": "ba9aece9cb322e8d33c579b1003bc6b64551c428b2485c49d0c6f593f07097c6"
+    },
+    {
+      "path": ".agents/skills/short-ad-generator/scripts/render_local_motion_ad.py",
+      "sha256": "e809a6ff9726dc2964c515d62063a581a29cb393ad28e4f2028d383d0e342437"
+    },
+    {
+      "path": ".agents/skills/short-ad-generator/scripts/run_fish_audio_tts.py",
+      "sha256": "1bfc8e084a12bf4a91c4fb936fa424762b813e256e97ab0905744ff0d4d2c0e0"
+    },
+    {
+      "path": ".agents/skills/short-ad-generator/scripts/run_openai_media_generation.py",
+      "sha256": "533e7f98c120a513c61a775de25d697c7d9865792bb0276f98f79aebe38a65b6"
+    },
+    {
+      "path": ".agents/skills/short-ad-generator/scripts/validate_outputs.py",
+      "sha256": "62bda2dcf3926f992ac1548c9209c019e174f3d31bc01c4a86263af8beb3615f"
+    },
+    {
+      "path": ".agents/skills/short-ad-generator/templates.yaml",
+      "sha256": "5d16a79f4df6aa855b0042fe80308485bc5394caf4eaff30c2d224a4889180a8"
+    },
+    {
+      "path": ".agents/skills/squad-beyond-draft-uploader/SKILL.md",
+      "sha256": "3ae8eddd428ef9d3342cf8cbb4b5a2bb862df9d3507b310aa369e5d3b9add41d"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/__init__.py",
+      "sha256": "6a692b82f0f7262d60ee85335e0ec6b3abc28c1cd68b29bdaf7d20b430b588fe"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/adapters/__init__.py",
+      "sha256": "73a44a56580a47faed3d5a457fb317cb44d5389c73512a81cc83ff6eaf4dd055"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/adapters/base.py",
+      "sha256": "b625b970003903cb6ca79bd8ecfd501fb5ef4d89c6e618a2f592f25bbb20bb91"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/adapters/dpro.py",
+      "sha256": "aac614373893270d45b922b83259680967e19e4c21c215965e277e1113a448ec"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/adapters/notion.py",
+      "sha256": "43172979b5bcddd4dbc6b6566c80c6c33063fc4d3ea12a23d954f766d13a05e4"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/adapters/squad_beyond.py",
+      "sha256": "49762146fb8905219a368147503dea8846e2e1dc1b14c7bafca292851420b81e"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/adapters/supabase.py",
+      "sha256": "2be49d8d73655b01d36ce7d4c703df61892f359080173c4ca6326e6a3923369b"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/cli.py",
+      "sha256": "eaa4161d36b25700df54ea35c67f4c6c3a60925d70303e2bae1079a5fb3a12c5"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/config.py",
+      "sha256": "1d9c869dead017890da27c591787bddd90c0f00337b9274a1e2efef88e2761f1"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/core/__init__.py",
+      "sha256": "9b2e64e3c30137ca41aa2ae5f8bfd1d84e9f42072dbdcff0bc0b97777d05ff50"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/core/hashes.py",
+      "sha256": "9c1b44f0104fb0b5e786fb7cf01dba2ae71e828dd04a3ea344a1bd8d23c9d2ca"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/core/ids.py",
+      "sha256": "8f1d93b1f96a171e882689cb9240c7c7ee27a05b9212765c7eabb5e8c4b9b74a"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/core/json_utils.py",
+      "sha256": "5a5a17d384bed4b3ea931b1ea816f398017fff647664d468842df8d168bb6d2c"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/core/models.py",
+      "sha256": "02efb32598c5f13e7941b7067783803d147fdc269cd372f4b331ec472cab164a"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/core/storage.py",
+      "sha256": "c0927a207e806ac8fbacb408985d3f7853938c14f4598aeb15e790639d462951"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/core/timestamps.py",
+      "sha256": "0247cf50f6c5f4fe11ad210a4b1edc7b75cf5fc76754f5127bd15f1d8242a448"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/core/vector_store.py",
+      "sha256": "9a381032358abf02d6457641c5f90ec7cf2c8dd250bef184288358076ccf1576"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/embeddings/__init__.py",
+      "sha256": "70c63a60c942ed48e2c7028e2ae8c2b44a29e264840061be6c077aacfe2e354d"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/embeddings/base.py",
+      "sha256": "c80cbfb69a322a8bdd42c4b65d21b80d9f29725d07d6c5f28edb9350ec9a6095"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/embeddings/fake.py",
+      "sha256": "10605c51c9c4d59adfac971761d78d92044ba819ebeeeb7a33da0140efbf573a"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/embeddings/gemini.py",
+      "sha256": "2a2d1ea2bb41f575ab5898fcef7977bea32f5310db5d56b29ab6ca7192349152"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/gemini_model_policy.py",
+      "sha256": "6ee4d21fc78c348d9bacc466031fd1a9dbd5189f56c152f7ef14757837181179"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/learning/__init__.py",
+      "sha256": "770acd347b9b7b5453533733a2fe3c0460d3617a55f78b86c0576afa5b028996"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/learning/loop.py",
+      "sha256": "90c91e3b28655fca174ecea1d90f38830c0508419bc5129a9108c58a55d434db"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/mcp_server/__init__.py",
+      "sha256": "ad3d03ffb4b39f1f9c701c03ea2d3ae748187ece10d39e49b1f004c55554daad"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/mcp_server/server.py",
+      "sha256": "badf796ec56580de51120a67eb7411247d5cb3d61161d94be16a0e7ea3512338"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/preflight.py",
+      "sha256": "6f0af0e97af2bf9525772307558c5df250bae8cb77235fa4cdf8b9d04c97a9be"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/__init__.py",
+      "sha256": "c4aeaa2239c3c4c0e5aaa0d05bae308d80110b70547b7ecd342e30bb8e6285e7"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/banner_visual_identity.py",
+      "sha256": "e5792bb6d16acfe724bb789826e0606ae9383d59d8696d8f8615b576fa670953"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/brief.py",
+      "sha256": "4ab664efb8468c751f21d33ebd7732f1b336fee930de0ec304a16fbc9f51ec9f"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/chunking.py",
+      "sha256": "aa85f46df28b8cb0e62d859a806752c3aa621119198c93e263df09f26e3748b9"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/decision_engine.py",
+      "sha256": "6d1a313f4eea0ddf2fd02a7814154734570591aaa33f3d6233d6954a05d1698d"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/dpro_spend_backfill.py",
+      "sha256": "32c603ff5c869dbd6e3adbdd8e5abf99e44688b64ee0f0ab0c6b32362716d6ff"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/dpro_spend_weighting.py",
+      "sha256": "06a4f8f19ca21921139415dec6f38753cf033bf4baf745d4604c26e047a05dec"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/evidence.py",
+      "sha256": "7b8af6d18716cfc297767086a68f51106a3fe353db05f29c59c0a1971b425c8b"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/ingest.py",
+      "sha256": "d18ce38a1ddcb4c4c063b95c4152f380d04964c71ee6197e709ed94524f764d0"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/insights.py",
+      "sha256": "f154a5c2ec351c97ca16b480a098a06f972974938b521b877f208033f08faa41"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/manga_lp_learning.py",
+      "sha256": "d21797b727c47df4da5358c21b17ac62c1089d18e9f2b13bdb631bc3bcd6538d"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/manga_lp_learning_curation.py",
+      "sha256": "393ed3e49b730f6fb2300ca5c7ea0add8af5b805bf26f1487581cad5e65cef2f"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/manga_lp_learning_harvest.py",
+      "sha256": "2541ef98287a83bef902992ed44a6a78c5e5e5ae17af928c023468842d399860"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/manga_lp_learning_promote_dry_run.py",
+      "sha256": "19dbb2aa0b65241ebb04ce8f3718e20c16d5d9dca59f44992533c74a504b218c"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/manga_lp_learning_promote_ingest.py",
+      "sha256": "29d5fb508adee0694848138a8139cd558a30baab126022438fcdd2d7492a9731"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/manga_lp_multilingual_learning_supplement.py",
+      "sha256": "90534a50490e47925dc33cb34fe27b370be62c692cead8ebe152073a2c7e3b07"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/manga_lp_self_refine.py",
+      "sha256": "eedbe989285641cf1bb9f086b6c3a063033f28e58125dcdacac02666074021bd"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/manga_lp_session_os.py",
+      "sha256": "f699002ed6d985074e932ce092119d36ccbdc081d4da6a60a49a39a939ad1b83"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/manga_lp_speech_bubble_speaker.py",
+      "sha256": "1b32d72e93a98dc010ead529c85031303e99f2708832df6aa782a412d0d69e53"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/manga_lp_stage_brief.py",
+      "sha256": "a4c3be9778a7eb3c9a261ee63a6e953415152a1a066cc88a79a5bf7dd94686c2"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/manga_lp_stage_retrieval.py",
+      "sha256": "4a2a66c889c5409358188109b12086f12f95887e2d8ce23e6dfefc0892a971bb"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/manga_lp_strategy_context_builder.py",
+      "sha256": "f8ebeb4df1002f900bd35120824e38365ebf07b9b70542e17b9b02f0486290fd"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/manga_script_patterns.py",
+      "sha256": "7afb41862e9b03a0f3bdf0aff8d5face7eae357b18396b8a1a9317989dc24b86"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/market_scoring.py",
+      "sha256": "4f9f83ce76c3ad7c15d92ee4c86ee93c82ed9ff17ffa97d89e3a78be239f10ad"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/missing_info.py",
+      "sha256": "ca2423faf246207a7e428319a18db92e49496b6e7c4d50e8fd7ad5713eea6bd8"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/outcome_policy.py",
+      "sha256": "b936ff77228327addae45188ee71977a660602ded88e925aa9851862fb861db5"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/search.py",
+      "sha256": "d4a471dc56d9ebec9e658d353c22da9526f83ad1b3b23d5566c3fc0b113ea538"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/rag/workflows.py",
+      "sha256": "008832d86b58d2c0e2d9c1740cf890ddaa13eaed8bc68d6acbe9d66806156e61"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/tools/__init__.py",
+      "sha256": "879e313dbff9ba53a5db8d5a7702b7c27d92565bd29edd2d0d957fbac6aec715"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/tools/create_insights.py",
+      "sha256": "0141ca2ccaf3a15d9f2fb7fbafd56cedbf34ebcf50a40f5f1e2f2b982e5ee270"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/tools/get_evidence.py",
+      "sha256": "15b1b214b6668954242fc552d7fcdf1c21c7437fef7865596a40b3e410f391a6"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/tools/get_marketing_brief.py",
+      "sha256": "3397ce3cec16fc6e130d06821051671c630b50525c6361db509ad401716fd8d7"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/tools/identify_missing_info.py",
+      "sha256": "c6f5fe875c973d8608fb704c2242af9fea142346475fbed980131f179b10c4d3"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/tools/ingest_sources.py",
+      "sha256": "37f76ecd06013159fc41bb64429442a37559c81ebce82592f57543319647e45d"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/tools/schemas.py",
+      "sha256": "5feb153d47d2d6a04804e7bacd103c8e3c0acb656289b894bc21d338e63b5c2a"
+    },
+    {
+      "path": "src/marketing_agentic_rag_os/tools/search_rag.py",
+      "sha256": "de2caacaf4e7165713d8f1703c95409c9ad8266de5822c73d2be7c3504c8f8bd"
+    },
+    {
+      "path": "templates/blocked_handoff.md",
+      "sha256": "4e04246bfa7e8953f2f70a847c63e392385b7a5971519a728ee577a1ab7d3485"
+    },
+    {
+      "path": "templates/work_order_examples.md",
+      "sha256": "d7a3e74e19c5c6786387bccac683de34312317a71d1d95990037e9bc2e16b769"
+    },
+    {
+      "path": "templates/work_order_minimum.yaml",
+      "sha256": "b2b6efadd05a23fe889388402ded4b68e7aeb9dba59d0e1af0f087024144dfcd"
+    },
+    {
+      "path": "tests/fixtures/article_lp.html",
+      "sha256": "8a46fba3fb3e63148ae9c371db83d3f0a1d33331d7e38431acef3474b56b59ae"
+    },
+    {
+      "path": "tests/fixtures/lp.html",
+      "sha256": "80ca69a762b89f0301b8de796e8627872bea9ed6c8ee23de35441d9b701b1fe8"
+    },
+    {
+      "path": "tests/fixtures/owned_asset.md",
+      "sha256": "fb4630769ec696fdf3e09dc1a6b895fa8e43af8a1e7edf987f7be30e432834e1"
+    },
+    {
+      "path": "tests/fixtures/owned_asset_meta.json",
+      "sha256": "0ae4c6c0d969ee78c031096f13b9c63b86e008cb32fcddd29a0fb70b66300765"
+    },
+    {
+      "path": "tests/fixtures/product.md",
+      "sha256": "bd72719a2cbbf3d2753d006a28f7885ff0d8b5d94690b957a53753e0172505bb"
+    },
+    {
+      "path": ".agents/skills/lp-image-optimizer/scripts/audit_image2_quality_policy.py",
+      "sha256": "3bf2425ed047d34d6d0962be3a69c8262dbd21dd54623930e192b664e88d0afd"
+    },
+    {
+      "path": ".agents/skills/manga-lp-orchestrator/scripts/audit_manga_lp_speech_bubbles.py",
+      "sha256": "ff771cec0c2ad5a275423aa46aea1540a2537628e9380b381bbc44bf3e08984f"
+    },
+    {
+      "path": ".agents/skills/paku-sales-writing/scripts/build_gpt55_editorial_review_gate.py",
+      "sha256": "f4e636b50e36b02db5e3dea51b86da0e184fe5d4ebc247fbeb34846183d9e4cd"
+    },
+    {
+      "path": ".agents/skills/manga-lp-orchestrator/scripts/build_manga_lp_multilingual_learning_supplement.py",
+      "sha256": "785c14ea6472f56872c42cc38ad383d8517850bd0814a37d641587bfc118650e"
+    },
+    {
+      "path": ".agents/skills/manga-lp-orchestrator/scripts/build_manga_lp_stage_brief.py",
+      "sha256": "fd51f96556632bfd2375aa9c5d311fafe4e0a844999a0dceab5c081756c32221"
+    },
+    {
+      "path": ".agents/skills/session-closeout/scripts/curate_manga_lp_learning_candidates.py",
+      "sha256": "7798e4c586f6a4045771b4effbadc0f00d6bb51eba0102054ae79bb8b6b1ed7c"
+    },
+    {
+      "path": "tools/dpro_mcp_bridge.mjs",
+      "sha256": "d318efc166e3ef5c06745c82f2368d23912785706bc75860bf9e3cc0b83966a9"
+    },
+    {
+      "path": ".agents/skills/session-closeout/scripts/dry_run_promote_manga_lp_learning.py",
+      "sha256": "44cee477a264b3fe5a5598cd31416c474b5d1489564e0682fa95f70a81ddd010"
+    },
+    {
+      "path": ".agents/skills/manga-lp-orchestrator/scripts/evaluate_manga_lp_stage_retrieval.py",
+      "sha256": "77ed12fcbc28b6f4bd5e66c98eeb0d4adc18ab0f4b427cd5f560f102559781b9"
+    },
+    {
+      "path": ".agents/skills/article-ref-rag-builder/scripts/extract_blocks_from_html.py",
+      "sha256": "18ccef7df2f884b569027b48fe4ac13f19884c30177f24d36eefac1beb3d79d7"
+    },
+    {
+      "path": "tools/gemini_model_policy.mjs",
+      "sha256": "1b389fd6803d7ab524df4ba24d7ed71d5904316bd91f122a07d7e402f3297a0e"
+    },
+    {
+      "path": ".agents/skills/session-closeout/scripts/ingest_promote_manga_lp_learning.py",
+      "sha256": "e2c92c93ad9dcc02a59e55d88d2f646501b9721a0f3cd1510ecae9b08b2cc3ce"
+    },
+    {
+      "path": ".agents/skills/manga-lp-self-refine/scripts/run_manga_lp_self_refine.py",
+      "sha256": "44a3656d7ac44420540d76e20893c97466c16670214e2a8b787421cf91ad9ea7"
+    },
+    {
+      "path": ".agents/skills/manga-lp-orchestrator/scripts/run_manga_lp_session_os.py",
+      "sha256": "0156e64a5eb5f254c584ffd0b1aace9bb3d2be5557ad87325177042297010295"
+    },
+    {
+      "path": "tools/run_with_gui_env.py",
+      "sha256": "2d9829e11b308a31f6130f722d4444db60786efbdf33652d0e89d12b805d8d56"
+    },
+    {
+      "path": "tools/run_with_gui_env.zsh",
+      "sha256": "f478b926415ba2761534e4b990aef352cb6cf620ae15ef4badb609c211e6d1f2"
+    },
+    {
+      "path": ".agents/skills/gemini-manga-lp-script-prompt-director/scripts/validate_manga_lp_script_prebrief_gate.py",
+      "sha256": "03346d2b946f1063c4eea523340feae24d1e540543525210d078c31111c2bec0"
+    },
+    {
+      "path": "uv.lock",
+      "sha256": "1f746b5944f39a5ed1467d7efbaf02b0085877342b1523b1d76d15b125a9f87c"
+    },
+    {
+      "path": "knowledge/workflows/article_lp_or_lp.md",
+      "sha256": "e0e91d5c39ab366751590a5014de6408b787c944945821366bbd30e45ef49302"
+    },
+    {
+      "path": "knowledge/workflows/banner_generation.md",
+      "sha256": "c197e6784bf5dcaf9b6a27a43f01f96d91bdba9321a2825daf03c1adf235ee39"
+    },
+    {
+      "path": "knowledge/workflows/manga_lp_production.md",
+      "sha256": "0696dd450de0053cfcabd41cd3038f7af6ec09cda3f0713c6cd64259e979cab3"
+    },
+    {
+      "path": "knowledge/workflows/manga_lp_self_refine.md",
+      "sha256": "04f7f217bdbfc9856c7ed794b50d244a3d4f16e99f60705306fa5f85ed2d63e8"
+    },
+    {
+      "path": "knowledge/workflows/rag_to_creative_pipeline.md",
+      "sha256": "6a5ab1c6ea65dea7fbe69d08a5ca0e8e082d384b297dc177b1d679b41719516d"
+    }
+  ],
+  "metadata_files": [
+    {
+      "path": "redaction_report.md",
+      "sha256": "3f8df434da6c1567652d21c5223b47f14a20246ec0384122881c97c5bf44a0ce"
+    },
+    {
+      "path": "secret_scan_report.md",
+      "sha256": "4608e08228f4a0f4da26b18f9a97435dd929d830a12a23334a6891c109361322"
+    },
+    {
+      "path": "distribution_manifest.json",
+      "sha256": null,
+      "note": "self-referential package metadata; excluded from its own hash list"
+    }
+  ]
+}

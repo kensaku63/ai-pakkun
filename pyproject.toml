@@ -1,0 +1,36 @@
+[project]
+name = "marketing-agentic-rag-os"
+version = "0.1.0"
+description = "Local-first marketing Agentic RAG OS for evidence-backed AI agent workflows."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai>=1.75.0,<2.0",
+    "lancedb>=0.30.2,<0.31",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+]
+skills = [
+    "anthropic>=0.72,<1",
+    "openai>=2.0,<3",
+    "pandas>=2.2,<3",
+    "pyyaml>=6.0,<7",
+    "requests>=2.32,<3",
+    "scikit-learn>=1.5,<2",
+]
+
+[project.scripts]
+marag = "marketing_agentic_rag_os.cli:main"
+marag-mcp = "marketing_agentic_rag_os.mcp_server.server:main"
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+python_files = ["test_*.py"]

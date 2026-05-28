@@ -1,0 +1,47 @@
+request_mode: quick_answer|governance_review|implementation|production|closeout
+target_scope: workspace|repo|skill|deliverable|runtime
+edit_policy: no_edit|propose_only|implement
+project_id: example-project
+product_id: example-product
+target_output: strategy|lp|article_lp|manga_lp|banner|short_ad|rag
+phase: strategy|rag_build|draft|production|self_refine|qa|upload_draft
+offer:
+  name: ""
+  primary_cv: ""
+  cta_label: ""
+  post_click_flow: ""
+  price_or_condition: ""
+  owner_confirmed_facts: []
+source_inputs:
+  product_materials: []
+  official_lp_url: ""
+  reference_lp_or_article_urls: []
+  owned_assets_dir: ""
+  dpro_observation_source: mcp|saved_json|missing
+banner_slots:
+  media_format: square_1x1|vertical_4x5|vertical_9x16|landscape_16x9
+  pattern_count_n: 4
+  desired_click_belief: ""
+  cta_intent: ""
+active_n1:
+  current_belief: ""
+  belief_gap: ""
+  brain_competitor: ""
+  purchase_or_click_anxiety: ""
+  desired_new_cognition: ""
+  proof_need: ""
+  click_or_cv_trigger: ""
+  final_resistance: ""
+evidence_scope:
+  product_rag: missing
+  dpro_mcp: missing
+  reference_lp_rag: missing
+  owned_asset_rag: missing
+forbidden_claims: []
+success_conditions: []
+stop_conditions:
+  - missing_n1
+  - missing_offer
+  - missing_evidence_scope
+  - preflight_blocking
+  - secret_or_client_data_risk

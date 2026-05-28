@@ -1,0 +1,4 @@
+display_name: Manga LP Strategy Rebuild
+short_description: 漫画LP制作前にN1と公式導線から戦略を再構築する。
+default_prompt: |
+  Use $manga-lp-strategy-rebuild to rebuild the manga LP strategy before scripting, separating evidence, market observation, N1 resistance, official-flow friction, offer presentation changes, and production handoff.

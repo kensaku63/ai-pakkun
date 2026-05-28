@@ -1,0 +1,60 @@
+# notion-bulk-insert プリセット
+# DB ごとの「records JSON → notion pages properties」変換規則。
+# 新DB追加時は presets セクションにエントリを追加するだけで再利用可能になる。
+
+batch_size_default: 50  # 1バッチあたり件数（Notion MCP pages max=100）
+
+presets:
+
+  # ─────────────────────────────────────────────
+  # デモエージェント検証ループ002 — DB2 ミニDPro RAG
+  # ─────────────────────────────────────────────
+  example_agent-demo-loop-db2:
+    project: "AIデモエージェント検証ループ002"
+    data_source_id: "<redacted_uuid>"
+    title_property: "item_id"
+    record_keys_to_property:
+      item_id: { type: text }
+      app_name: { type: select }
+      advertiser_name: { type: text, max_chars: 80 }
+      ad_sentence: { type: text, max_chars: 150 }
+      ad_all_sentence: { type: text, max_chars: 250 }
+      narration: { type: text, max_chars: 250 }
+      cost: { type: number }
+      cost_difference: { type: number }
+      play_count: { type: number }
+      digg_count: { type: number }
+      concept_lv: { type: select }
+      appeal_axis: { type: multi_select_json }      # JSON文字列で投入
+      virtual_enemy: { type: text, max_chars: 100 }
+      n1_attr: { type: multi_select_json }
+      competitor_cat: { type: select }
+      vector_id: { type: text }
+      vector_preview_first8: { type: text }
+      transition_url: { type: url, optional: true }
+      production_url: { type: url, optional: true }
+
+  # ─────────────────────────────────────────────
+  # デモエージェント検証ループ002 — DB4-v2 参考記事LP RAG
+  # ─────────────────────────────────────────────
+  example_agent-demo-loop-db4v2:
+    project: "AIデモエージェント検証ループ002"
+    data_source_id: "<redacted_uuid>"
+    title_property: "block_no"
+    record_keys_to_property:
+      block_no: { type: text }
+      block_type: { type: select }
+      section: { type: select }
+      ref_block_content: { type: text, max_chars: 1900 }
+      btob_converted: { type: text, max_chars: 1900 }
+      vector_id: { type: text }
+      vector_preview_first8: { type: text }
+
+# 新プロジェクト追加例（テンプレ）：
+#  myproject-db1:
+#    project: "MyProject"
+#    data_source_id: "<UUID>"
+#    title_property: "<title_col_name>"
+#    record_keys_to_property:
+#      <col>: { type: text|select|multi_select_json|number|url }
+#      ...

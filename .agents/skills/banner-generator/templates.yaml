@@ -1,0 +1,425 @@
+# banner-generator テンプレ宣言
+# Skill 起動時に読み込まれる「用途別ルールの単一の真実源」。Python に if 文を書かず、ここで宣言する（ピボット契約3）。
+
+schema_version: 3
+
+# ───────────────────────────────────────────────────────
+# モデル固定（ピボット契約2）
+# 真実源は別ファイル。本ファイルは pin、不一致なら generate.py が起動時 assert で停止。
+# ───────────────────────────────────────────────────────
+image_model: gpt-image-2
+image_model_source_of_truth: marketing_agentic_rag_os_spec_pack/docs/agent_operating_doctrine.md
+
+# ───────────────────────────────────────────────────────
+# Image2 API-Only 生成契約
+# 最終バナーは Image2 API の返却画像そのもの。ローカル後加工で
+# 文字・CTA・装飾・ロゴ等の情報を足すことは禁止。
+# ───────────────────────────────────────────────────────
+generation_contract:
+  image2_quality_policy: auto-balanced
+  balanced_quality_selection_policy: "Agentがバナー単位でhigh/mediumを自律選定する。highは決定的バナー、公開本番FV/CTA相当、文字/OCR難度が高い案、キャラ/商品/公式素材の再現性が重要な案、medium QA失敗後の再生成、最終採用候補。mediumは探索、初期案、大量バリエーション、内部確認、低文字量案、dry-run/planned manifest、highでCV判断が大きく変わらない案。IMAGE2_HIGH_APPROVED/IMAGE2_HIGH_REASONは任意legacy metadataであり、未指定でもhigh生成を止めない。"
+  quality_manifest_fields:
+    - image_quality
+    - quality_policy
+    - quality_decision_reason
+    - quality_decision_basis
+    - quality_selected_by
+  final_visual_source: image2_api_response
+  visible_information_policy: all_visible_copy_and_cta_must_be_generated_by_image2
+  fallback_policy: block_on_api_missing_or_failed
+  reference_asset_policy: use_as_image2_api_reference_input_only
+  visual_identity_policy:
+    character_asset_policy_enum: [required, optional, forbidden]
+    required_blocks:
+      - reference_mode_none
+      - empty_generation_reference_inputs
+      - no_character_prompt
+      - character_visible_no
+      - character_identity_status_not_applicable
+      - abstract_no_character_pass
+  forbidden_post_api_operations:
+    - html_css_overlay
+    - pillow_text_overlay
+    - canvas_svg_render
+    - local_composite
+    - screenshot_renderer
+    - post_generation_copy_repair
+    - post_generation_cta_overlay
+    - static_mock_fallback
+  allowed_post_api_operations:
+    - decode_base64
+    - write_raw_png
+    - metadata_json
+    - prompts_json
+    - generation_log
+    - checksum
+    - rename_file
+    - non_informational_resize_or_compress
+  required_artifacts:
+    - banner_hypothesis_contract.json
+    - banner_experiment_matrix.json
+    - image2_prompt_pack.json
+    - generated_asset_manifest.json
+    - image_ocr_report.json
+    - image_provenance_audit.json
+    - character_presence_audit.json
+    - blocking_issues.json
+    - no_image_overlay_report.json
+    - what_we_learn.json
+    - final_decision.md
+
+banner_experiment_contract:
+  evidence_state_policy:
+    market_observation: "DPro MCP and competitor signals; never CVR or sales proof"
+    creative_hypothesis: "N1 belief-shift hypothesis for this banner"
+    owned_outcome: "user-owned delivery/CV/sales data only"
+  pattern_required_fields:
+    - pattern_id
+    - experiment_id
+    - voice_id
+    - current_belief
+    - click_belief
+    - psychological_hook
+    - ad_concept_15
+    - instinct_trigger
+    - benefit_key_visual
+    - core_competence_refs
+    - usp_refs
+    - copy_memory_score
+    - only1_vector_score
+    - evidence_ids
+    - learning_question
+  visual_identity_fields:
+    - character_asset_policy
+    - canonical_character_asset_ids
+    - generation_reference_inputs
+    - character_requirement_status
+    - character_presence_audit.json
+    - blocking_issues.json
+
+# ───────────────────────────────────────────────────────
+# 媒体別サイズ
+# ───────────────────────────────────────────────────────
+media_formats:
+  square_1x1:     { size: "1024x1024", aspect: "1:1",  ja_label: "正方形",        use_for: "Meta/X 正方形広告、Instagram フィード" }
+  vertical_4x5:   { size: "1024x1280", aspect: "4:5",  ja_label: "縦長 (4:5)",    use_for: "Instagram フィード縦長、Meta 広告" }
+  vertical_9x16:  { size: "1024x1792", aspect: "9:16", ja_label: "縦長 (9:16)",   use_for: "Reels/Stories/TikTok" }
+  landscape_16x9: { size: "1792x1024", aspect: "16:9", ja_label: "横長 (16:9)",   use_for: "YouTube サムネイル、ディスプレイ広告" }
+
+# ───────────────────────────────────────────────────────
+# 必須スロット（このすべてが filled になるまで画像APIを叩かない契約）
+# acquire: ask | macro_rag | micro_rag | web_search | default | derive_from_hooks
+#   list の場合は左から順に試行
+# ───────────────────────────────────────────────────────
+required_slots:
+  - { key: project_name,         type: string,     acquire: [ask], min_len: 1, max_len: 30 }
+  - { key: lp_url,               type: url,        acquire: [ask], pattern: "^https?://" }
+  - { key: media_format,         type: enum,       acquire: [ask], enum_ref: media_formats }
+  - { key: instinct_trigger,     type: string,     acquire: [macro_rag, ask], min_len: 2, max_len: 24,
+      validation_note: "N1の刺さる本能。例: 楽して稼ぎたい" }
+  - { key: benefit_key_visual,   type: string,     acquire: [micro_rag, ask, web_search], min_len: 2, max_len: 40,
+      validation_note: "場面指定ではなく、ベネフィットを一瞬で感じる絵の核" }
+  - { key: concept_one_line,     type: string,     acquire: [macro_rag, ask], max_len: 15,
+      validation_note: "広告コンセプト。N1の脳内に強烈に残る15字以下" }
+  - { key: catch_copy,           type: string,     acquire: [macro_rag, ask], max_len: 30,
+      validation_note: "需要度・Only1性・記憶残存性・USP活用度が高い一撃コピー" }
+  - { key: sub_copies,           type: list,       acquire: [micro_rag, ask], min_items: 2,
+      item_max_len: 25, validation_note: "1つは CTA 形を含む" }
+  - { key: cta_label,            type: string,     acquire: [ask], min_len: 4, max_len: 18 }
+  - { key: persona,              type: structured, acquire: [macro_rag, ask],
+      sub_keys: [age_range, life_stage, occupation, income, savings, current_pain, hidden_truth, psychological_lock] }
+  - { key: pattern_count_n,      type: int,        acquire: [ask], range: [1, 8] }
+  - { key: hook_assignments,     type: list,       acquire: [derive_from_hooks],
+      validation_note: "length=N, ≥3次元, id重複禁止, 連続dimension禁止" }
+
+optional_slots:
+  - { key: key_visual_direction,         type: structured,
+      validation_note: "legacy alias。benefit_key_visual がなければ互換fallbackに使う" }
+  - { key: client_brand_palette,         type: list }
+  - { key: existing_winning_banner_refs, type: list }
+  - { key: must_include_phrases,         type: list }
+  - { key: core_competence_refs,         type: list }
+  - { key: usp_refs,                     type: list }
+  - { key: person_reference_assets,      type: list,
+      validation_note: "代表者・監修者など任意の人物参照素材。全案固定にはしない" }
+  - { key: copy_candidates,              type: list,
+      validation_note: "採用前の複数コピー候補" }
+  - { key: copy_candidate_scores,        type: list,
+      validation_note: "需要度・Only1性・記憶残存性・USP活用度の採点ログ" }
+  - { key: owned_assets,                 type: list, acquire: [creative_asset_rag, official_lp, image2_if_missing] }
+  - { key: visual_archetype_assignments, type: list,
+      validation_note: "legacy/analysis only。Image2 promptには直接入れない" }
+
+image2_prompt_policy:
+  max_items: 10
+  allowed_items:
+    - intent
+    - reference_material
+    - n1
+    - instinct_trigger
+    - ad_concept_15
+    - benefit_key_visual
+    - main_text
+    - supporting_text
+    - cta_text
+    - core_competence_usp
+    - brand_assets
+    - optional_person_reference
+    - usage_block
+  disallowed_model_facing_items:
+    - scene_metaphor_character_role
+    - avoid
+    - forbidden_claims
+    - legal_risk_checklist
+  copy_refinement_phase: pre_and_post_generation_qa_only
+  require_owned_asset_rag_check: true
+  avoid_unified_style_when_multi_pattern: true
+  require_visible_text_inside_image2: true
+  forbid_background_only_generation: true
+
+# ───────────────────────────────────────────────────────
+# 心理フック辞書（5次元 × 12フック）
+# N案分岐の唯一の素材。ここから min_dimensions_used=3 を満たすよう機械的に選定する。
+# ───────────────────────────────────────────────────────
+hook_taxonomy:
+  - id: motai_nai
+    label: もったいない
+    dimension: 経済
+    one_line: 現状の支出が無駄であることを覚醒させる
+    copy_pattern: "X円を払い続けて、得られているのは□□だけ。"
+    visual_direction: 流れ落ちるお金 / すり減る通帳 / 賃料が積み上がる棒グラフ
+
+  - id: kimetsuke
+    label: 決めつけ思考停止
+    dimension: 心理
+    one_line: 「自分は無理」という諦めを揺さぶる
+    copy_pattern: "「自分には無理」を、9問で答えに変える。"
+    visual_direction: 鏡の前で迷う本人 / 思考停止のフキダシを破る
+
+  - id: mirai_jokei
+    label: 未来叙景
+    dimension: 時間
+    one_line: 達成後の生活を映像で見せる
+    copy_pattern: "朝、自分の家のキッチンで淹れる一杯から始まる。"
+    visual_direction: 光の差す家 / キッチン / バルコニーから街
+
+  - id: suuji_hansyou
+    label: 数字反証
+    dimension: 知識
+    one_line: 通念を覆す数値で停止させる
+    copy_pattern: "年収450万でも、買えてる人の数→XX%。"
+    visual_direction: 大きな数字 + 小さな本人 / 比較棒グラフ
+
+  - id: sokuji_ketsudan
+    label: 即時決断
+    dimension: 時間
+    one_line: 短時間で結論できる安心
+    copy_pattern: "30秒で、答えだけ出る。"
+    visual_direction: タイマー / 砂時計 / スマホの結果画面
+
+  - id: doucho
+    label: 同調
+    dimension: 関係
+    one_line: 同世代・同年収の他者がもう動いている
+    copy_pattern: "同じ年収のあの人は、もう答えを持っている。"
+    visual_direction: 後ろ姿の同世代 / SNS のスクショ風
+
+  - id: kinshi_kaijo
+    label: 禁止解除
+    dimension: 心理
+    one_line: 「買えない」前提を外す許可
+    copy_pattern: "結婚してから、じゃなくていい。"
+    visual_direction: 鎖が外れる鍵 / OK サイン
+
+  - id: nihou_tairitsu
+    label: 二項対立
+    dimension: 知識
+    one_line: 白黒つける／買えるか買えないかの審判
+    copy_pattern: "買えるか、買えないか。30秒で白黒つけよう。"
+    visual_direction: 信号機 / 二択の道 / 審判のハンマー
+
+  - id: jikan_attou
+    label: 時間圧倒
+    dimension: 経済
+    one_line: 賃貸更新・家賃上昇など時間の損失を可視化
+    copy_pattern: "更新ごとに上がる家賃、いつまで払う？"
+    visual_direction: カレンダーがめくれる / 家賃の領収書が積もる
+
+  - id: kankaku_kyoyu
+    label: 感覚共有
+    dimension: 関係
+    one_line: 本音「気になるけど無理だろう」を代弁
+    copy_pattern: "気になってるくせに、調べてないのは、なぜ？"
+    visual_direction: 夜のスマホ / ベッドで天井を見る本人
+
+  - id: ipponmichi
+    label: 一本道
+    dimension: 知識
+    one_line: 9問という確定された経路で迷いを消す
+    copy_pattern: "9問。それだけで、答えが出る。"
+    visual_direction: 1→9 のステップ可視化 / 一本道
+
+  - id: gyaku_setteki
+    label: 逆説敵
+    dimension: 心理
+    one_line: 「マイホーム＝結婚後」など固定観念を仮想敵化
+    copy_pattern: "「結婚してから」という常識、誰が決めた？"
+    visual_direction: 古い看板にバツ / 旧式の手帳が破れる
+
+dimensions: [経済, 心理, 時間, 関係, 知識]
+
+# ───────────────────────────────────────────────────────
+# N パターン分岐ルール（重複禁止アルゴリズム）
+# ───────────────────────────────────────────────────────
+n_pattern_rules:
+  min_dimensions_used: 3
+  forbid_same_dimension_consecutive: true
+  forbid_duplicate_hook_id: true
+  forbid_duplicate_visual_archetype_id: true
+  min_visual_archetypes_used: 3
+  jaccard_similarity_threshold: 0.5
+
+# ───────────────────────────────────────────────────────
+# 見た目の型辞書（legacy / analysis only）
+# 同一商材/同一ロゴ/同一キャラで複数バナーを作ると、Image2 は同じ
+# ダッシュボード広告へ収束しやすい。現在はプロンプトで構図を縛らず、
+# 生成前の発想補助・生成後の多様性チェックだけに使う。
+# ───────────────────────────────────────────────────────
+visual_archetypes:
+  - id: diagnostic_light
+    label: 診断ライト
+    scene_metaphor: 診断・検査
+    character_role: 原因を照らす診断ガイド
+    key_visual_hint: 原因を照らす診断ライト
+    best_for_dimensions: [知識]
+    best_for_hooks: [suuji_hansyou, nihou_tairitsu]
+    avoid_if_keywords: [保証, 売上保証]
+
+  - id: time_compression
+    label: 時間圧縮
+    scene_metaphor: 時間短縮・変換
+    character_role: 開始ボタンを押す操作者
+    key_visual_hint: 作業が一瞬で完了する
+    best_for_dimensions: [時間, 経済]
+    best_for_hooks: [jikan_attou, sokuji_ketsudan, motai_nai]
+    avoid_if_keywords: [医療, 士業]
+
+  - id: shield_filter
+    label: 防御ゲート
+    scene_metaphor: 選別・防御・除外
+    character_role: 通してよい対象だけを守る門番
+    key_visual_hint: 危険な対象を弾く盾
+    best_for_dimensions: [心理]
+    best_for_hooks: [kinshi_kaijo, gyaku_setteki]
+    avoid_if_keywords: []
+
+  - id: pipeline_flow
+    label: 導線/パイプライン
+    scene_metaphor: 流入・変換・成果接続
+    character_role: 成果地点へ案内するナビゲーター
+    key_visual_hint: 候補が流れる導線
+    best_for_dimensions: [時間, 関係]
+    best_for_hooks: [mirai_jokei, doucho]
+    avoid_if_keywords: []
+
+  - id: before_after_split
+    label: Before/After分割
+    scene_metaphor: 古い常識から新しい方法への対比
+    character_role: 新しい選択肢を示す案内役
+    key_visual_hint: 古い方法が新方式へ変わる
+    best_for_dimensions: [知識, 心理]
+    best_for_hooks: [nihou_tairitsu, gyaku_setteki, kimetsuke]
+    avoid_if_keywords: []
+
+  - id: route_choice
+    label: 二択ルート
+    scene_metaphor: 選択・分岐・意思決定
+    character_role: 正しい道を指すガイド
+    key_visual_hint: 二択の道で正解へ進む
+    best_for_dimensions: [知識, 時間]
+    best_for_hooks: [nihou_tairitsu, sokuji_ketsudan, ipponmichi]
+    avoid_if_keywords: []
+
+  - id: hidden_cost_leak
+    label: 見えない損失
+    scene_metaphor: 漏れ・浪費・損失可視化
+    character_role: 漏れている損失を発見する監査役
+    key_visual_hint: 見えない損失が漏れる
+    best_for_dimensions: [経済]
+    best_for_hooks: [motai_nai, jikan_attou]
+    avoid_if_keywords: []
+
+  - id: proof_counter
+    label: 証拠カウンター
+    scene_metaphor: 数字・証拠・反証
+    character_role: 数字で常識を崩す解説役
+    key_visual_hint: 数字が常識を覆す
+    best_for_dimensions: [知識]
+    best_for_hooks: [suuji_hansyou]
+    avoid_if_keywords: [保証]
+
+# ───────────────────────────────────────────────────────
+# 共通スタイル接頭辞（単発生成の補助用）
+# N案生成ではこれだけで差別化しない。差別化は広告コンセプト、
+# 刺さる本能、ベネフィット起点キービジュアル、コピーで作る。
+# ───────────────────────────────────────────────────────
+style_prefix_default: |
+  Modern Japanese ad creative, photo-realistic illustration with subtle painterly
+  texture, clean square composition, bold legible Japanese sans-serif typography
+  for catch copy, warm but decisive mood, no harsh corporate look,
+  one emotional human subject + one metaphor element max, soft cinematic lighting.
+
+copy_refinement_policy:
+  role: "セリフ/コピーリファイン役"
+  model_facing_prompt_policy: "避ける表現リストをImage2 promptへ直接入れない"
+  pre_generation_checks:
+    - 需要度が低い一般論コピーを落とす
+    - Only1性が低い既視感コピーを落とす
+    - N1の脳内に残らない説明文コピーを落とす
+    - コアコンピタンス/USPが弱いコピーを落とす
+  post_generation_checks:
+    - 誇大保証・誰でも稼げる系の断定を検出して再生成候補にする
+    - 競合名や不要なブランド名の混入を検出して再生成候補にする
+    - 不自然な日本語・文字潰れ・CTA欠落をOCRで検出して再生成候補にする
+    - Image2 API外で文字・CTA・装飾が追加されていないか確認する
+  score_axes:
+    demand_score: "需要度"
+    only1_vector_score: "Only1ベクトル"
+    copy_memory_score: "N1記憶残存性"
+    usp_activation_score: "コアコンピタンス/USP活用度"
+
+# ───────────────────────────────────────────────────────
+# モード既定（オーナー指示）
+# ───────────────────────────────────────────────────────
+generation_mode_default: bulk            # 一括生成
+confirm_grouping_default: by_confidence_lt_085   # confidence<0.85 をまとめて1回確認
+post_api_operations_default: [decode_base64, write_raw_png, metadata_json, prompts_json, generation_log, checksum]
+
+# ───────────────────────────────────────────────────────
+# RAG ルーティング（slot → layer）
+# 二層 RAG 仕様（two-layer-rag-spec.md）に整合
+# ───────────────────────────────────────────────────────
+rag_routing:
+  macro: [concept_one_line, catch_copy, persona, instinct_trigger]
+  micro: [sub_copies, benefit_key_visual]
+  ask_only: [project_name, lp_url, media_format, cta_label, pattern_count_n]
+
+# ───────────────────────────────────────────────────────
+# ナレッジ自生成（書き戻し）
+# 実案件で稼働した時のみ書き戻す。サンプル/教材は対象外。
+# ───────────────────────────────────────────────────────
+knowledge_writeback:
+  enabled_when: project_is_real_client      # examples/ 由来のサンプルは false
+  base_dir: knowledge/micro/banner-elements
+  filename_pattern: "{client_slug}/H-MICRO-BANNER-{seq:03d}-{slot}-{slug}.md"
+  frontmatter_schema:
+    required: [hypothesis_id, project, pattern_id, slot, value, source_refs, confidence, status, owner_confirmed_at]
+    optional: [hooks_used, dimension, notes]
+
+# ───────────────────────────────────────────────────────
+# 信頼度キャップ（クライアント固有 RAG 不在時など）
+# ───────────────────────────────────────────────────────
+confidence_caps:
+  client_specific_rag_absent: 0.7
+  web_search_only: 0.6
+  ask_only: 1.0

@@ -1,0 +1,71 @@
+{
+  "schema_version": "n1_insight_strategy_refiner.insight_objection_map.v1",
+  "generated_at": "",
+  "project_id": "",
+  "product_id": "",
+  "instinct_insights": [
+    {
+      "axis": "safety_control",
+      "insight": "",
+      "reader_inner_line": "",
+      "hook_angle": "",
+      "proof_type": "",
+      "cta_answer": "",
+      "score": {
+        "emotional_voltage": 0,
+        "behavior_explains": 0,
+        "creative_utility": 0,
+        "offer_utility": 0,
+        "specificity": 0,
+        "claim_safety": 0
+      },
+      "decision": "revise"
+    }
+  ],
+  "direct_sales_rounds": [
+    {
+      "round": 1,
+      "mode": "subagent_serious_mode",
+      "fallback_used": false,
+      "offer_pitch": "",
+      "critics": [
+        {
+          "critic_id": "busy_buyer",
+          "agent_mode": "subagent",
+          "stated_objection": "",
+          "hidden_objection": "",
+          "required_change_type": "",
+          "change_needed": "",
+          "re_sell_result": "",
+          "buyability_score": 0
+        },
+        {
+          "critic_id": "anxious_buyer",
+          "agent_mode": "subagent",
+          "stated_objection": "",
+          "hidden_objection": "",
+          "required_change_type": "",
+          "change_needed": "",
+          "re_sell_result": "",
+          "buyability_score": 0
+        },
+        {
+          "critic_id": "value_skeptic",
+          "agent_mode": "subagent",
+          "stated_objection": "",
+          "hidden_objection": "",
+          "required_change_type": "",
+          "change_needed": "",
+          "re_sell_result": "",
+          "buyability_score": 0
+        }
+      ]
+    }
+  ],
+  "resolved_objections": [],
+  "remaining_objections": [],
+  "copy_changes": [],
+  "offer_or_product_changes": [],
+  "human_side_adjustments": [],
+  "do_not_claim": []
+}

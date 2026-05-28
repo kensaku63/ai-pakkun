@@ -1,0 +1,270 @@
+# product-analysis-rag-builder プリセット
+# 商品分析の13軸タクソノミとモデル・ソース・出力先を YAML で宣言する。
+# 案件ごとの差分は projects: にだけ書く（コードに分岐を書かない＝ピボット契約3）
+
+models:
+  ocr_vision: "gemini-3-pro-preview"          # 画像内テキストOCR委譲時に使用
+  embedding: "gemini-embedding-2"              # Embedding 2 / 3072次元
+  embedding_dim: 3072
+  llm_taxonomy: "claude-opus-4-7"              # 13軸抽出のリーズナー
+  source_of_truth_models_md: "marketing_agentic_rag_os_spec_pack/docs/agent_operating_doctrine.md"
+
+# ──────────────────────────────────
+# 必須スロット契約（揃うまで extract_taxonomy13 を実行しない）
+# ──────────────────────────────────
+required_slots:
+  - key: project_slug
+    ask_if_missing: true
+  - key: source_url
+    ask_if_missing: true
+  - key: research_sources
+    ask_if_missing: true        # 必須：契約1で必ず聞く
+  - key: dpro_lite_scan_keywords
+    acquire: ["ask"]            # DPro近傍keywordはオーナー1分確認
+  - key: known_seeds
+    default: {}                 # FV見出し・USP候補・弱点フラグ等
+
+# ──────────────────────────────────
+# 13軸タクソノミ（契約3：ここで宣言、コードに if 文は書かない）
+# ──────────────────────────────────
+taxonomy13:
+  - id: implicit_values
+    name: 暗黙的価値観
+    concept_level: lv3
+    description: 商品の裏側にあるブランドストーリー・哲学・世界観
+    examples_search_keys: [ブランド, 思想, 哲学, ミッション]
+
+  - id: core_competence
+    name: コアコンピタンス
+    concept_level: lv2-lv3
+    priority: max
+    description: 他社が真似できない競争優位の源泉。暗黙的なものまで掘る
+    examples_search_keys: [独自技術, 特許, 経験値, ノウハウ, 競争優位]
+
+  - id: usp
+    name: USP
+    concept_level: lv2
+    priority: max
+    description: Unique Selling Proposition。他社にはないこの商品だけの売り
+    examples_search_keys: [独自, 唯一, 業界初, 業界最]
+
+  - id: benefits_functional
+    name: 機能ベネフィット
+    concept_level: lv1
+    description: 商品が提供する機能的・物理的なメリット
+    examples_search_keys: [できる, 改善, 解決, 軽減, 短縮]
+
+  - id: benefits_emotional
+    name: 情緒ベネフィット
+    concept_level: lv1-lv2
+    description: 機能の先にある感情的・社会的な価値
+    examples_search_keys: [安心, 喜び, 自信, 誇り, 解放]
+
+  - id: authority
+    name: 権威性
+    concept_level: lv1
+    description: 院長/開発者の経歴・実績数・症例数・受賞歴・学会発表など客観的肩書
+    examples_search_keys: [院長, 医師, 経歴, 症例, 実績, 学会, 監修]
+
+  - id: assurance
+    name: 安心感
+    concept_level: lv1
+    description: サポート・保証・清潔さ・対応の丁寧さなど精神的な安心感
+    examples_search_keys: [保証, サポート, 返金, 清潔, 個室]
+
+  - id: convenience
+    name: 簡便性
+    concept_level: lv1
+    description: 時間・手順・場所など利用のしやすさ
+    examples_search_keys: [簡単, 短時間, 即日, 駅近, ワンクリック]
+
+  - id: bonus
+    name: 特典
+    concept_level: lv1
+    description: 通常価格以外で得られる追加価値（特典・キャンペーン）
+    examples_search_keys: [特典, プレゼント, 無料, 割引]
+
+  - id: scarcity
+    name: 限定性
+    concept_level: lv1
+    description: 数量・期間・対象の限定によるFOMO訴求
+    examples_search_keys: [限定, 残り, 締切, 先着, 名様限定]
+
+  - id: results
+    name: 得られる結果
+    concept_level: lv1-lv2
+    description: 利用後に得られる具体的な結果（ビフォーアフターの After）
+    examples_search_keys: [改善された, できるようになった, ビフォーアフター, 効果]
+
+  - id: ideal_future
+    name: 理想の未来
+    concept_level: lv2-lv3
+    description: 結果の先にある理想の生活・自己像（物語化された未来）
+    examples_search_keys: [家族, 自由, 自分らしい, 人生]
+
+  - id: proof
+    name: 実証
+    concept_level: lv1
+    description: データ・治験・統計による定量的な裏付け
+    examples_search_keys: [パーセント, 試験, 治験, データ, エビデンス]
+
+  - id: evidence
+    name: 証拠
+    concept_level: lv1
+    description: 症例・口コミ・第三者言及による定性的な裏付け
+    examples_search_keys: [症例, お客様の声, 口コミ, レビュー, メディア掲載]
+
+# ──────────────────────────────────
+# リサーチ素材選択肢（契約1：起動直後に AskUserQuestion）
+# ──────────────────────────────────
+research_source_options:
+  - id: source_url
+    label: "案件LP（送られたURL）"
+    note: "必須ベース"
+    default_selected: true
+  - id: reference_article_lp
+    label: "参考記事LP・参考LP（URLまたはDPro売れ記事候補）"
+    note: "記事LP制作予定なら必須。構造・信念変換・画像内コピーまで分析する"
+    recommend_when: "記事LP、LP、動画広告、バナー制作の前にセールス構造を深掘りしたい"
+  - id: official_lp
+    label: "公式サイト・公式LP・院長プロフィール"
+    note: "権威性・暗黙価値観の補強に最重要"
+    recommend_when: "authority軸が空、暗黙的価値観の言語化精度を上げたい"
+  - id: competitor_lps
+    label: "競合LPのURL（オーナー指定）"
+    note: "差別化軸の特定に有効"
+  - id: customer_voices
+    label: "患者/顧客の声・口コミ・症例（PDF/画像/動画）"
+    note: "実証・証拠軸の補強に有効"
+  - id: doctor_interview
+    label: "医師/開発者インタビュー資料"
+    note: "暗黙的価値観・コアコンピタンスの直接ソース"
+  - id: existing_sales_materials
+    label: "既存のセールス資料・営業トーク"
+    note: "USP/ベネフィットの整合確認に有効"
+  - id: owned_assets
+    label: "ロゴ・バッジ・商品画像・過去バナー・動画広告などの自社素材"
+    note: "creative_asset RAGを構築し、LP/記事LP/動画広告で積極活用する"
+
+ask_research_sources_message: |
+  商品分析を最大化するため、リサーチ素材を確認させてください。
+  参考LPや公式LPがあると、暗黙的価値・コアコンピタンス・USPの言語化精度が大きく上がります。
+
+# ──────────────────────────────────
+# DPro 軽スキャン設定（契約1：近傍keywordは必ずオーナー1分確認）
+# ──────────────────────────────────
+dpro_lite_scan:
+  enable: true
+  n_items_target: 25
+  n_items_min: 20
+  n_items_max: 30
+  neighbor_keyword_strategy: ask                # オーナー承認後に投入
+  filter:
+    sort_by: cost_difference                    # 売れの強さで並べる
+    direction: desc
+  purpose: |
+    競合の訴求軸との対比でUSP・コアコンピタンスを定量化する。
+    Skill 2（market-analysis-rag-builder）の300+CR本格スキャンとは別途・軽量実施。
+
+# ──────────────────────────────────
+# OCR委譲（画像/動画/GIF発見時 → 必ず article-ref-rag-builder へ委譲）
+# ──────────────────────────────────
+ocr_delegate:
+  to_skill: "article-ref-rag-builder"
+  preset_when_squad_beyond_preview: "squad-beyond-preview"
+  preset_when_competitor_url: "competitor-direct-url"   # Skill 3 で追加予定
+  preset_when_squad_beyond_mcp: "squad-beyond-mcp"
+  rationale: "ピボット契約5（画像内テキストはRAG必須）の保守ポイントを単一化"
+
+owned_asset_delegate:
+  to_skill: "owned-asset-rag-builder"
+  domain: "creative_asset"
+  applies_to:
+    - logo
+    - badge
+    - official_lp_image
+    - product_image
+    - video_ad
+    - past_banner
+    - testimonial_image
+    - authority_asset
+    - comparison_table
+    - pdf
+  rationale: "自社素材のOCR/文字起こしと再利用メタデータを商品分析・制作briefへ接続する"
+
+completion_next_actions:
+  - "market-analysis-rag-builderでDPro 300+CRを取得し、需要単位のSTP/ポジショニング/良需要を作る"
+
+# ──────────────────────────────────
+# 出力契約
+# ──────────────────────────────────
+output:
+  rag_dir_template: "rag/macro/products/{slug}"
+  knowledge_dir_template: "knowledge/macro/{slug}"
+  source_dir_template: "source/{slug}"
+  hypothesis_prefix: "H-MACRO-PRODUCT-"
+  chunks_filename: "chunks.json"
+  embeddings_filename: "embeddings.parquet"
+  taxonomy_filename: "taxonomy13.json"
+  competitor_summary_filename: "competitor_summary.json"
+  research_brief_filename: "research_brief.json"
+
+# ──────────────────────────────────
+# Notion DB1 投入（契約3）
+# ──────────────────────────────────
+notion:
+  db1_data_source_id: "<redacted_uuid>"
+  bulk_insert_skill: "notion-bulk-insert"
+  preset_name: "example_agent-product-db1"
+  property_mapping:
+    chunk_id: title
+    text: rich_text
+    concept_level: select
+    lp_section: select
+    sl_elements: multi_select
+    source_url: url
+    target: multi_select
+    vector_id: rich_text
+    confidence: number
+    degraded_flag: checkbox
+
+# ──────────────────────────────────
+# degraded mode 検知ルール
+# ──────────────────────────────────
+degraded_rules:
+  - id: low_confidence_axes
+    trigger: "13軸中、confidence<0.6 が4軸以上"
+    action: "degraded:low-coverage flag + HANDOVER追記 + 補強素材リクエスト"
+  - id: dpro_timeout
+    trigger: "DPro MCPがタイムアウトor全件0件"
+    action: "USP定量化スキップ + H-MACRO-PRODUCT-* confidence -0.2"
+  - id: implicit_values_underfilled
+    trigger: "implicit_values軸のchunk数<3"
+    action: "examples/レビュー観点を提示 + オーナーレビュー必須化"
+  - id: authority_missing
+    trigger: "authority軸のchunk数==0"
+    action: "明示的にdegraded:authority_missing flag + 補強リサーチ素材を別途要請"
+
+# ──────────────────────────────────
+# 案件別プロジェクト設定
+# ──────────────────────────────────
+projects:
+  hiroki-snore:
+    source_url: "https://example.com/redacted-preview"
+    source_preset: "squad-beyond-preview"          # article-ref-rag-builder のプリセット名
+    research_sources_selected: ["source_url"]      # オーナー回答済（Squad beyondドラフトのみ）
+    dpro_lite_scan_keywords_candidates:
+      - "いびき治療"
+      - "いびき手術"
+      - "ヒロキレーザー"
+      - "睡眠時無呼吸"
+      - "いびき レーザー 15分"
+    known_seeds:
+      fv_headline: "手術をしない最新治療方法をあなたは知っていますか？"
+      usp_candidates: ["ヒロキレーザー15分", "全国30院展開", "ダウンタイムなし", "スプレー麻酔"]
+      authority_status: "missing"                  # 弱点フラグ：FV/本論で院長経歴・症例数の記述なし
+      cta_quality: "weak"                          # 弱点フラグ：具体的な電話番号・LINEなし
+      pricing: {regular_jpy: 100000, monitor: true}
+    notes: |
+      ループ002 は BtoB SaaS（営業自動化）。本案件は医療クリニックで新ドメイン。
+      ループ昇格（loop004化）は別判断。slug は hiroki-snore で進める。

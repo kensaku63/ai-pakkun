@@ -1,0 +1,54 @@
+{
+  "schema_version": "n1_insight_strategy_refiner.n1_cognition_strategy.v1",
+  "generated_at": "",
+  "project_id": "",
+  "product_id": "",
+  "target_output": "",
+  "target_cv": "",
+  "active_n1": {
+    "label": "",
+    "current_situation": "",
+    "desired_future": "",
+    "current_belief": {
+      "self_story": "",
+      "category_belief": "",
+      "product_belief": "",
+      "risk_belief": "",
+      "price_belief": "",
+      "proof_belief": "",
+      "identity_belief": "",
+      "cta_belief": ""
+    },
+    "belief_gap": "",
+    "brain_competitor": [],
+    "purchase_or_click_anxiety": [],
+    "proof_need": [],
+    "final_resistance": [],
+    "forbidden_claims": []
+  },
+  "desired_new_cognition_candidates": [
+    {
+      "candidate": "",
+      "trigger": "",
+      "score": {
+        "emotional_truth": 0,
+        "specificity": 0,
+        "resistance_collapse": 0,
+        "proofability": 0,
+        "claim_safety": 0,
+        "creative_utility": 0
+      },
+      "decision": "revise"
+    }
+  ],
+  "selected_new_cognition": "",
+  "backup_new_cognition": "",
+  "evidence_boundaries": {
+    "owned_fact": [],
+    "owned_outcome": [],
+    "market_observation": [],
+    "learning_rag": [],
+    "creative_hypothesis": [],
+    "missing_info": []
+  }
+}

@@ -1,0 +1,85 @@
+# lp-image-optimizer プリセット定義
+# ブロック種別ごとの解像度・JPEG品質・目標サイズを管理。
+# compress.py / audit.py が参照する。
+
+fv:
+  description: ファーストビュー。最も目立つので最高品質を維持
+  max_size: [1024, 1536]   # 縦長FV (gpt-image-2 native)
+  quality: 90
+  target_kb: 250
+  has_text_required: true   # 文字埋め込み前提のためq=90固定
+
+cta:
+  description: CTAバナー・価格バナー。文字主体
+  max_size: [1024, 768]
+  quality: 88
+  target_kb: 150
+  has_text_required: true
+
+main:
+  description: 本論メイン画像（機能図・事例画像・科学根拠）
+  max_size: [1024, 1024]
+  quality: 85
+  target_kb: 130
+
+ui:
+  description: 管理画面・スマホUI・アンケート画面など縦長UI
+  max_size: [768, 1024]
+  quality: 88
+  target_kb: 130
+  has_text_required: true
+
+decoration:
+  description: 装飾・口コミ顔写真・成功シーン（文字なし）
+  max_size: [800, 800]
+  quality: 82
+  target_kb: 80
+
+icon:
+  description: アイコン・小物・記号系
+  max_size: [512, 512]
+  quality: 80
+  target_kb: 35
+
+# サイズ予算（HTMLファイル単位）
+budget:
+  html_max_mb: 7.0           # Squad beyond UI想定上限
+  target_total_kb_per_html: 5000   # FV1 + 本論N の base64 展開後
+  warning_threshold: 0.85    # 予算85%超で警告
+  hard_limit: 1.0            # 100%超で降格提案
+
+# 降格優先順位（予算超過時に質を落とす順番）
+degrade_order:
+  - decoration
+  - icon
+  - main
+  # FV/CTA/UIは降格させない（重要度が高すぎる）
+
+# Section → preset マッピング
+section_to_preset:
+  FV: fv
+  CTA: cta
+  価格訴求: cta
+  オファー: cta
+  緊急性: cta
+  限定性: cta
+  商品紹介: main      # ただし has_text=false なら decoration
+  科学根拠: main
+  権威: main
+  社会証明: decoration  # ただし block_no が口コミ顔写真なら decoration
+  イントロ共感: decoration
+  気づき: decoration
+  転機: decoration
+  不安解消: main
+  アンケート: ui
+  法務: icon
+
+# block_no → preset 上書き指定（必要時）
+block_overrides:
+  "002": fv     # FV画像（A/B/Cパターン共通）
+  "068": ui     # 管理画面UI
+  "139": cta    # 価格訴求バナー
+  "146": cta    # 支払い方法
+  "168": cta    # CTA画像
+  "172": cta    # CTA下サポート
+  "175": cta    # 予約状況

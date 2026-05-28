@@ -1,0 +1,4 @@
+interface:
+  display_name: "Short Ad Generator"
+  short_description: "DPro市場観察から台本、9:16ショート広告動画、QAまで束ねるSkill。"
+  default_prompt: "DPro MCPとMARAGを使ってショート広告の戦略、台本、絵コンテ、Remotion動画props、QA成果物を生成してください。"

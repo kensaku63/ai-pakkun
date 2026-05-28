@@ -1,0 +1,475 @@
+{
+  "confidence_status": "NORMAL",
+  "completion_rule": {
+    "normal_if_paku_messages_at_least": 20,
+    "normal_if_paku_chars_at_least": 10000,
+    "actual_meets_message_rule": true,
+    "actual_meets_char_rule": true
+  },
+  "source_summary": {
+    "source_platform": "internal_chat",
+    "room_label": "internal_chat_dpro_general",
+    "room_name_redacted": "全体連絡部屋【動画広告分析Pro】",
+    "paku_sender_hashes": [
+      "hpgnhmnnanbbeanpd"
+    ],
+    "paku_message_count": 81,
+    "paku_total_chars": 81536,
+    "period_start": "2024-06-05T02:08:54+00:00",
+    "period_end": "2026-05-14T10:26:57+00:00",
+    "raw_text_persisted": false,
+    "direct_quotes_in_outputs": false
+  },
+  "signal_counts": {
+    "belief_break": 24,
+    "bullet_structure": 26,
+    "conclusion_first": 19,
+    "concrete_example": 16,
+    "cta_next_action": 26,
+    "learning_loop": 16,
+    "metaphor": 50,
+    "n1_inner_voice": 36,
+    "objection_handling": 36,
+    "opening_question": 35,
+    "proof_placement": 22,
+    "rhythm_breaks": 49,
+    "urgency": 43,
+    "warning_caution": 41
+  },
+  "length_band_counts": {
+    "very_long_1200_plus_chars": 28,
+    "medium_120_449_chars": 30,
+    "long_450_1199_chars": 16,
+    "short_under_120_chars": 7
+  },
+  "created_at": "2026-05-25T14:18:27.049574+00:00",
+  "evidence_policy": {
+    "source_platform": "internal_chat",
+    "raw_text_persisted": false,
+    "direct_quotes_allowed": false,
+    "usage": "internal tone, structure, sales-writing pattern extraction only",
+    "public_claim_policy": "Do not use 内部チャット observations as CVR, sales, No.1, profit, or guaranteed outcome proof."
+  },
+  "patterns": [
+    {
+      "pattern_id": "PKU-OPEN-001",
+      "category": "opening",
+      "name": "違和感から始めて読み手の認知を止める",
+      "confidence": "observed_signal",
+      "support_count": 40,
+      "support_signal_keys": [
+        "belief_break",
+        "opening_question"
+      ],
+      "evidence_notes": [
+        "anon_msg_001: very_long_1200_plus_chars; detected_moves=学習化, 比喩・置換, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=37; redactions=8",
+        "anon_msg_003: very_long_1200_plus_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, N1脳内会話, 証拠配置; paragraph_units=15; redactions=6",
+        "anon_msg_004: medium_120_449_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, 反論先回り, 即時性; paragraph_units=8; redactions=1",
+        "anon_msg_005: very_long_1200_plus_chars; detected_moves=結論先出し, 具体例化, 次アクション指定, 比喩・置換, N1脳内会話; paragraph_units=21; redactions=11",
+        "anon_msg_008: long_450_1199_chars; detected_moves=次アクション指定, 学習化, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=8; redactions=1"
+      ],
+      "trigger_conditions": [
+        "普通の説明では読み飛ばされる時",
+        "相手の前提を一度止めたい時"
+      ],
+      "writing_structure": "最初に違和感・問い・逆説を置き、その後に理由と判断軸を出す。",
+      "psychological_function": "読み手に『自分の見方が浅かったかもしれない』という小さな認知の空白を作る。",
+      "best_surfaces": [
+        "内部チャット連絡文",
+        "記事LP冒頭",
+        "漫画LPタイトルコール",
+        "バナー1行目"
+      ],
+      "overuse_risk": "毎回逆張りにすると煽りに見える。違和感の後に必ず判断材料を置く。"
+    },
+    {
+      "pattern_id": "PKU-OPEN-002",
+      "category": "opening",
+      "name": "結論を先に置いてから分解する",
+      "confidence": "observed_signal",
+      "support_count": 19,
+      "support_signal_keys": [
+        "conclusion_first"
+      ],
+      "evidence_notes": [
+        "anon_msg_005: very_long_1200_plus_chars; detected_moves=結論先出し, 具体例化, 次アクション指定, 比喩・置換, N1脳内会話; paragraph_units=21; redactions=11",
+        "anon_msg_009: very_long_1200_plus_chars; detected_moves=信念破壊, 結論先出し, 具体例化, 比喩・置換, N1脳内会話; paragraph_units=31; redactions=13",
+        "anon_msg_012: very_long_1200_plus_chars; detected_moves=結論先出し, 次アクション指定, 学習化, 比喩・置換, N1脳内会話; paragraph_units=27; redactions=11",
+        "anon_msg_020: very_long_1200_plus_chars; detected_moves=信念破壊, 結論先出し, 具体例化, 次アクション指定, 学習化; paragraph_units=54; redactions=34",
+        "anon_msg_036: very_long_1200_plus_chars; detected_moves=信念破壊, 結論先出し, 比喩・置換, N1脳内会話, 問い・違和感始動; paragraph_units=24; redactions=3"
+      ],
+      "trigger_conditions": [
+        "社内連絡で迷いを減らしたい時",
+        "長文でも最後まで読ませたい時"
+      ],
+      "writing_structure": "結論、理由、見る順番、次アクションの順で短く展開する。",
+      "psychological_function": "読み手の認知負荷を下げ、後続の細部を『結論の補強』として読ませる。",
+      "best_surfaces": [
+        "内部チャット連絡文",
+        "営業資料",
+        "LPセクション見出し"
+      ],
+      "overuse_risk": "結論だけが強く、理由や証拠が薄いと断定臭くなる。"
+    },
+    {
+      "pattern_id": "PKU-N1-001",
+      "category": "n1",
+      "name": "N1の脳内会話を商品説明より先に置く",
+      "confidence": "observed_signal",
+      "support_count": 44,
+      "support_signal_keys": [
+        "n1_inner_voice",
+        "objection_handling"
+      ],
+      "evidence_notes": [
+        "anon_msg_001: very_long_1200_plus_chars; detected_moves=学習化, 比喩・置換, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=37; redactions=8",
+        "anon_msg_003: very_long_1200_plus_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, N1脳内会話, 証拠配置; paragraph_units=15; redactions=6",
+        "anon_msg_004: medium_120_449_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, 反論先回り, 即時性; paragraph_units=8; redactions=1",
+        "anon_msg_005: very_long_1200_plus_chars; detected_moves=結論先出し, 具体例化, 次アクション指定, 比喩・置換, N1脳内会話; paragraph_units=21; redactions=11",
+        "anon_msg_008: long_450_1199_chars; detected_moves=次アクション指定, 学習化, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=8; redactions=1"
+      ],
+      "trigger_conditions": [
+        "機能説明が刺さらない時",
+        "ターゲットがまだ自分ごと化していない時"
+      ],
+      "writing_structure": "読み手の不安・疑い・面倒さを先に言語化し、その後に商品や施策の意味を接続する。",
+      "psychological_function": "『分かってくれている』感を作り、説明を売り込みではなく代弁に変える。",
+      "best_surfaces": [
+        "LP",
+        "記事LP",
+        "漫画LPセリフ",
+        "バナーサブコピー"
+      ],
+      "overuse_risk": "不安の代弁だけで終わると重くなる。必ず新認知か次の一歩へ進める。"
+    },
+    {
+      "pattern_id": "PKU-BELIEF-001",
+      "category": "belief_shift",
+      "name": "作業論を信念変化へ翻訳する",
+      "confidence": "observed_signal",
+      "support_count": 32,
+      "support_signal_keys": [
+        "belief_break",
+        "learning_loop"
+      ],
+      "evidence_notes": [
+        "anon_msg_001: very_long_1200_plus_chars; detected_moves=学習化, 比喩・置換, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=37; redactions=8",
+        "anon_msg_003: very_long_1200_plus_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, N1脳内会話, 証拠配置; paragraph_units=15; redactions=6",
+        "anon_msg_004: medium_120_449_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, 反論先回り, 即時性; paragraph_units=8; redactions=1",
+        "anon_msg_008: long_450_1199_chars; detected_moves=次アクション指定, 学習化, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=8; redactions=1",
+        "anon_msg_009: very_long_1200_plus_chars; detected_moves=信念破壊, 結論先出し, 具体例化, 比喩・置換, N1脳内会話; paragraph_units=31; redactions=13"
+      ],
+      "trigger_conditions": [
+        "単なるタスク指示を、なぜ重要かまで伝えたい時"
+      ],
+      "writing_structure": "作業内容をそのまま言わず、何を見るべきか、何が変わるのか、次に何を学ぶのかへ変換する。",
+      "psychological_function": "作業者の実行理由を強くし、受け手にも『これはただの作業ではない』と理解させる。",
+      "best_surfaces": [
+        "内部チャット連絡文",
+        "制作ブリーフ",
+        "QA指示"
+      ],
+      "overuse_risk": "抽象論が長くなると実行が止まる。最後は具体タスクに戻す。"
+    },
+    {
+      "pattern_id": "PKU-OBJECTION-001",
+      "category": "objection",
+      "name": "反論を先に出してから安全に処理する",
+      "confidence": "observed_signal",
+      "support_count": 60,
+      "support_signal_keys": [
+        "objection_handling",
+        "warning_caution"
+      ],
+      "evidence_notes": [
+        "anon_msg_001: very_long_1200_plus_chars; detected_moves=学習化, 比喩・置換, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=37; redactions=8",
+        "anon_msg_002: medium_120_449_chars; detected_moves=比喩・置換, 注意喚起; paragraph_units=1; redactions=4",
+        "anon_msg_004: medium_120_449_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, 反論先回り, 即時性; paragraph_units=8; redactions=1",
+        "anon_msg_005: very_long_1200_plus_chars; detected_moves=結論先出し, 具体例化, 次アクション指定, 比喩・置換, N1脳内会話; paragraph_units=21; redactions=11",
+        "anon_msg_006: medium_120_449_chars; detected_moves=比喩・置換, 注意喚起; paragraph_units=1; redactions=4"
+      ],
+      "trigger_conditions": [
+        "怪しい・面倒・難しい・高いと思われそうな時"
+      ],
+      "writing_structure": "想定反論を先に置き、否定せず、判断材料・回避策・小さな一歩へ流す。",
+      "psychological_function": "読み手の抵抗を隠さず扱い、納得して進める状態にする。",
+      "best_surfaces": [
+        "記事LP本論",
+        "LP FAQ前",
+        "漫画LP中盤",
+        "営業DM"
+      ],
+      "overuse_risk": "反論を煽りすぎると不安が増える。処理策まで同じ段落内に置く。"
+    },
+    {
+      "pattern_id": "PKU-PROOF-001",
+      "category": "proof",
+      "name": "証拠を成果断定ではなく判断材料として置く",
+      "confidence": "observed_signal",
+      "support_count": 22,
+      "support_signal_keys": [
+        "proof_placement"
+      ],
+      "evidence_notes": [
+        "anon_msg_001: very_long_1200_plus_chars; detected_moves=学習化, 比喩・置換, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=37; redactions=8",
+        "anon_msg_003: very_long_1200_plus_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, N1脳内会話, 証拠配置; paragraph_units=15; redactions=6",
+        "anon_msg_005: very_long_1200_plus_chars; detected_moves=結論先出し, 具体例化, 次アクション指定, 比喩・置換, N1脳内会話; paragraph_units=21; redactions=11",
+        "anon_msg_012: very_long_1200_plus_chars; detected_moves=結論先出し, 次アクション指定, 学習化, 比喩・置換, N1脳内会話; paragraph_units=27; redactions=11",
+        "anon_msg_017: long_450_1199_chars; detected_moves=具体例化, 比喩・置換, 証拠配置, 注意喚起; paragraph_units=8; redactions=6"
+      ],
+      "trigger_conditions": [
+        "実績・反応・事例を使いたいがclaim riskがある時"
+      ],
+      "writing_structure": "証拠候補を、断定ではなく『見るべき材料』『仮説を強める観測』として接続する。",
+      "psychological_function": "強さを残しながら、誇大表現や成果保証に見える危険を下げる。",
+      "best_surfaces": [
+        "LP証拠パート",
+        "記事LP比較",
+        "制作ブリーフ",
+        "広告戦略資料"
+      ],
+      "overuse_risk": "証拠を弱くしすぎると説得力が消える。何の判断に効く証拠かを明確にする。"
+    },
+    {
+      "pattern_id": "PKU-CTA-001",
+      "category": "cta",
+      "name": "大きな行動ではなく次の一手を指定する",
+      "confidence": "observed_signal",
+      "support_count": 47,
+      "support_signal_keys": [
+        "cta_next_action",
+        "urgency"
+      ],
+      "evidence_notes": [
+        "anon_msg_001: very_long_1200_plus_chars; detected_moves=学習化, 比喩・置換, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=37; redactions=8",
+        "anon_msg_003: very_long_1200_plus_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, N1脳内会話, 証拠配置; paragraph_units=15; redactions=6",
+        "anon_msg_004: medium_120_449_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, 反論先回り, 即時性; paragraph_units=8; redactions=1",
+        "anon_msg_005: very_long_1200_plus_chars; detected_moves=結論先出し, 具体例化, 次アクション指定, 比喩・置換, N1脳内会話; paragraph_units=21; redactions=11",
+        "anon_msg_008: long_450_1199_chars; detected_moves=次アクション指定, 学習化, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=8; redactions=1"
+      ],
+      "trigger_conditions": [
+        "読み手に今すぐ動いてほしい時",
+        "行動が曖昧で止まりそうな時"
+      ],
+      "writing_structure": "最終ゴールではなく、今やる最小行動、確認対象、提出物を明確にする。",
+      "psychological_function": "迷いを減らし、行動開始の摩擦を下げる。",
+      "best_surfaces": [
+        "内部チャット連絡文",
+        "LP CTA前",
+        "バナーCTA意図",
+        "プロンプト指示"
+      ],
+      "overuse_risk": "命令だけに見えると熱量が落ちる。行動理由とセットで置く。"
+    },
+    {
+      "pattern_id": "PKU-WARN-001",
+      "category": "warning",
+      "name": "注意喚起を売りの一部にする",
+      "confidence": "observed_signal",
+      "support_count": 56,
+      "support_signal_keys": [
+        "belief_break",
+        "warning_caution"
+      ],
+      "evidence_notes": [
+        "anon_msg_001: very_long_1200_plus_chars; detected_moves=学習化, 比喩・置換, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=37; redactions=8",
+        "anon_msg_002: medium_120_449_chars; detected_moves=比喩・置換, 注意喚起; paragraph_units=1; redactions=4",
+        "anon_msg_003: very_long_1200_plus_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, N1脳内会話, 証拠配置; paragraph_units=15; redactions=6",
+        "anon_msg_004: medium_120_449_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, 反論先回り, 即時性; paragraph_units=8; redactions=1",
+        "anon_msg_005: very_long_1200_plus_chars; detected_moves=結論先出し, 具体例化, 次アクション指定, 比喩・置換, N1脳内会話; paragraph_units=21; redactions=11"
+      ],
+      "trigger_conditions": [
+        "やってはいけない作業や危険な訴求を止めたい時"
+      ],
+      "writing_structure": "禁止事項を単独で置かず、なぜ売れなくなるか、なぜ危険か、代替策は何かまで言う。",
+      "psychological_function": "単なるルールを、成果を守るための判断基準に変える。",
+      "best_surfaces": [
+        "QAチェックリスト",
+        "制作ブリーフ",
+        "内部チャット連絡文"
+      ],
+      "overuse_risk": "禁止が多すぎると萎縮する。守るべき心理機能を必ず残す。"
+    },
+    {
+      "pattern_id": "PKU-METAPHOR-001",
+      "category": "metaphor",
+      "name": "比喩で構造を一発で見せる",
+      "confidence": "observed_signal",
+      "support_count": 53,
+      "support_signal_keys": [
+        "concrete_example",
+        "metaphor"
+      ],
+      "evidence_notes": [
+        "anon_msg_001: very_long_1200_plus_chars; detected_moves=学習化, 比喩・置換, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=37; redactions=8",
+        "anon_msg_002: medium_120_449_chars; detected_moves=比喩・置換, 注意喚起; paragraph_units=1; redactions=4",
+        "anon_msg_003: very_long_1200_plus_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, N1脳内会話, 証拠配置; paragraph_units=15; redactions=6",
+        "anon_msg_004: medium_120_449_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, 反論先回り, 即時性; paragraph_units=8; redactions=1",
+        "anon_msg_005: very_long_1200_plus_chars; detected_moves=結論先出し, 具体例化, 次アクション指定, 比喩・置換, N1脳内会話; paragraph_units=21; redactions=11"
+      ],
+      "trigger_conditions": [
+        "抽象概念や制作方針が伝わりにくい時"
+      ],
+      "writing_structure": "難しい概念を日常・競技・診断・順番などの別フレームに置き換える。",
+      "psychological_function": "理解速度を上げ、読み手が自分の言葉で説明できる状態にする。",
+      "best_surfaces": [
+        "記事LP",
+        "漫画LPセリフ",
+        "研修資料",
+        "内部チャット連絡文"
+      ],
+      "overuse_risk": "比喩が多いと本題がぼやける。比喩の後に必ず元の判断へ戻す。"
+    },
+    {
+      "pattern_id": "PKU-RHYTHM-001",
+      "category": "rhythm",
+      "name": "短文・改行・箇条書きで熱量を保つ",
+      "confidence": "observed_signal",
+      "support_count": 49,
+      "support_signal_keys": [
+        "bullet_structure",
+        "rhythm_breaks"
+      ],
+      "evidence_notes": [
+        "anon_msg_001: very_long_1200_plus_chars; detected_moves=学習化, 比喩・置換, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=37; redactions=8",
+        "anon_msg_003: very_long_1200_plus_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, N1脳内会話, 証拠配置; paragraph_units=15; redactions=6",
+        "anon_msg_004: medium_120_449_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, 反論先回り, 即時性; paragraph_units=8; redactions=1",
+        "anon_msg_005: very_long_1200_plus_chars; detected_moves=結論先出し, 具体例化, 次アクション指定, 比喩・置換, N1脳内会話; paragraph_units=21; redactions=11",
+        "anon_msg_008: long_450_1199_chars; detected_moves=次アクション指定, 学習化, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=8; redactions=1"
+      ],
+      "trigger_conditions": [
+        "長文でも最後まで読ませたい時",
+        "指示と思想を両方入れたい時"
+      ],
+      "writing_structure": "短い断定、空行、箇条書き、最後の行動指定でリズムを作る。",
+      "psychological_function": "熱量を落とさず、読み手が途中で迷子になるのを防ぐ。",
+      "best_surfaces": [
+        "内部チャット連絡文",
+        "プロンプト",
+        "LP構成案"
+      ],
+      "overuse_risk": "細切れにしすぎると散漫になる。各段落は一つの役割にする。"
+    },
+    {
+      "pattern_id": "PKU-OFFER-001",
+      "category": "offer_translation",
+      "name": "機能を需要・抵抗・新認知へ変換する",
+      "confidence": "observed_signal",
+      "support_count": 44,
+      "support_signal_keys": [
+        "belief_break",
+        "n1_inner_voice",
+        "proof_placement"
+      ],
+      "evidence_notes": [
+        "anon_msg_001: very_long_1200_plus_chars; detected_moves=学習化, 比喩・置換, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=37; redactions=8",
+        "anon_msg_003: very_long_1200_plus_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, N1脳内会話, 証拠配置; paragraph_units=15; redactions=6",
+        "anon_msg_004: medium_120_449_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, 反論先回り, 即時性; paragraph_units=8; redactions=1",
+        "anon_msg_005: very_long_1200_plus_chars; detected_moves=結論先出し, 具体例化, 次アクション指定, 比喩・置換, N1脳内会話; paragraph_units=21; redactions=11",
+        "anon_msg_008: long_450_1199_chars; detected_moves=次アクション指定, 学習化, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=8; redactions=1"
+      ],
+      "trigger_conditions": [
+        "機能一覧になってしまう時",
+        "価値が伝わらない時"
+      ],
+      "writing_structure": "機能名、N1の詰まり、変わる判断、証拠候補、次行動の順で再構成する。",
+      "psychological_function": "『何ができるか』ではなく『なぜ今ほしいか』へ読み手の焦点を移す。",
+      "best_surfaces": [
+        "LP",
+        "記事LP",
+        "バナー",
+        "営業資料"
+      ],
+      "overuse_risk": "需要化しすぎて仕様が消えると不信になる。最後に実体を置く。"
+    },
+    {
+      "pattern_id": "PKU-SAFETY-001",
+      "category": "claim_safety",
+      "name": "強い表現の心理機能を残して安全化する",
+      "confidence": "observed_signal",
+      "support_count": 47,
+      "support_signal_keys": [
+        "proof_placement",
+        "warning_caution"
+      ],
+      "evidence_notes": [
+        "anon_msg_001: very_long_1200_plus_chars; detected_moves=学習化, 比喩・置換, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=37; redactions=8",
+        "anon_msg_002: medium_120_449_chars; detected_moves=比喩・置換, 注意喚起; paragraph_units=1; redactions=4",
+        "anon_msg_003: very_long_1200_plus_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, N1脳内会話, 証拠配置; paragraph_units=15; redactions=6",
+        "anon_msg_005: very_long_1200_plus_chars; detected_moves=結論先出し, 具体例化, 次アクション指定, 比喩・置換, N1脳内会話; paragraph_units=21; redactions=11",
+        "anon_msg_006: medium_120_449_chars; detected_moves=比喩・置換, 注意喚起; paragraph_units=1; redactions=4"
+      ],
+      "trigger_conditions": [
+        "強いが危険な成果表現を使いたくなる時"
+      ],
+      "writing_structure": "危険な断定を削るのではなく、期待、判断材料、条件、個別差、観測表現へ置換する。",
+      "psychological_function": "売れる圧を残しながら、誤認・保証・No.1化を避ける。",
+      "best_surfaces": [
+        "LP",
+        "記事LP",
+        "バナー",
+        "QA"
+      ],
+      "overuse_risk": "安全化だけを優先すると弱くなる。置換後もN1の抵抗を壊せているかを見る。"
+    },
+    {
+      "pattern_id": "PKU-COMPARE-001",
+      "category": "comparison",
+      "name": "競合との差を機能差ではなく認知差で言う",
+      "confidence": "observed_signal",
+      "support_count": 36,
+      "support_signal_keys": [
+        "belief_break",
+        "concrete_example",
+        "proof_placement"
+      ],
+      "evidence_notes": [
+        "anon_msg_001: very_long_1200_plus_chars; detected_moves=学習化, 比喩・置換, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=37; redactions=8",
+        "anon_msg_003: very_long_1200_plus_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, N1脳内会話, 証拠配置; paragraph_units=15; redactions=6",
+        "anon_msg_004: medium_120_449_chars; detected_moves=信念破壊, 具体例化, 比喩・置換, 反論先回り, 即時性; paragraph_units=8; redactions=1",
+        "anon_msg_005: very_long_1200_plus_chars; detected_moves=結論先出し, 具体例化, 次アクション指定, 比喩・置換, N1脳内会話; paragraph_units=21; redactions=11",
+        "anon_msg_009: very_long_1200_plus_chars; detected_moves=信念破壊, 結論先出し, 具体例化, 比喩・置換, N1脳内会話; paragraph_units=31; redactions=13"
+      ],
+      "trigger_conditions": [
+        "競合比較や既存解との違いを出したい時"
+      ],
+      "writing_structure": "比較対象、相手が見落とす論点、自分たちが見る順番、判断材料を並べる。",
+      "psychological_function": "価格や機能だけの比較から、選ぶ理由の比較へ移す。",
+      "best_surfaces": [
+        "記事LP比較",
+        "営業資料",
+        "バナー訴求分岐"
+      ],
+      "overuse_risk": "競合攻撃に見えると信頼を落とす。構造差の説明に留める。"
+    },
+    {
+      "pattern_id": "PKU-LEARN-001",
+      "category": "learning_loop",
+      "name": "一回の連絡を次の学習に接続する",
+      "confidence": "observed_signal",
+      "support_count": 32,
+      "support_signal_keys": [
+        "cta_next_action",
+        "learning_loop"
+      ],
+      "evidence_notes": [
+        "anon_msg_001: very_long_1200_plus_chars; detected_moves=学習化, 比喩・置換, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=37; redactions=8",
+        "anon_msg_005: very_long_1200_plus_chars; detected_moves=結論先出し, 具体例化, 次アクション指定, 比喩・置換, N1脳内会話; paragraph_units=21; redactions=11",
+        "anon_msg_008: long_450_1199_chars; detected_moves=次アクション指定, 学習化, N1脳内会話, 反論先回り, 問い・違和感始動; paragraph_units=8; redactions=1",
+        "anon_msg_012: very_long_1200_plus_chars; detected_moves=結論先出し, 次アクション指定, 学習化, 比喩・置換, N1脳内会話; paragraph_units=27; redactions=11",
+        "anon_msg_015: medium_120_449_chars; detected_moves=次アクション指定, 比喩・置換, 注意喚起; paragraph_units=1; redactions=4"
+      ],
+      "trigger_conditions": [
+        "制作や検証を単発で終わらせたくない時"
+      ],
+      "writing_structure": "今回の目的、見る指標、次に残す学び、次アクションを明示する。",
+      "psychological_function": "作業の意味をチームの学習資産に変え、再現性を上げる。",
+      "best_surfaces": [
+        "内部チャット連絡文",
+        "Reflection",
+        "制作完了レポート"
+      ],
+      "overuse_risk": "学習化が抽象的だと手が動かない。保存先や判断項目を具体化する。"
+    }
+  ]
+}

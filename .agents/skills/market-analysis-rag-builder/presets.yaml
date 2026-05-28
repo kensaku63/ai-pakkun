@@ -1,0 +1,146 @@
+# market-analysis-rag-builder プリセット
+# Skill 1 (product-analysis-rag-builder) の出力を起点に、DPro 300+CR から
+# STP分析・ポジショニングマップ・需要セグメントを生成する。
+# 売れ／不売／消化額の3軸でフィルタし、appeal_axes / positioning_axes は YAML で宣言する。
+
+models:
+  embedding: "gemini-embedding-2"
+  embedding_dim: 3072
+  llm_segment: "claude-opus-4-7"
+
+# ──────────────────────────────────
+# DPro 300+CR スキャン仕様（契約3：YAML駆動）
+# ──────────────────────────────────
+dpro_scan:
+  min_n_items: 300
+  preferred_n: 350
+  max_n: 500
+  metric_policy:
+    cost: "配信規模・市場露出のproxy。売上証明や成果保証には使わない"
+    cost_difference: "相対的な露出変化proxy。良需要の単独根拠にしない"
+  filters:
+    selling: {min_play_count: 100000, min_digg_count: 50, min_cost: 100000}
+    not_selling: {max_play_count: 5000, max_cost: 10000}
+    high_spend: {min_cost: 500000}
+  neighbor_genre_strategy: ask          # 契約1：オーナー1分確認
+  product_id_resolution_priority:
+    - same_product_in_skill1
+    - direct_competitors_from_skill1_dpro_lite
+    - genre_search_in_skill2
+  pagination:
+    batch_size: 100
+    via: "next_cursor"
+
+# ──────────────────────────────────
+# 訴求軸タクソノミ（demo-loop step2_dpro_rag.py から継承・拡張）
+# ──────────────────────────────────
+appeal_axes_taxonomy:
+  - 量訴求           # 件数・台数・回数の数字
+  - 質訴求           # 高品質・最高級・特上
+  - コスト訴求        # 安価・無料・割引
+  - 速度訴求         # 即日・15分・最短
+  - 自動化訴求       # 自動・AI・システム化
+  - 権威訴求         # 医師・監修・受賞
+  - 安全訴求         # 安心・保証・無痛
+  - 限定訴求         # 残りわずか・モニター・先着
+  - 結果訴求         # 改善・解放・できるように
+  - 共感訴求         # わかります・つらいですよね
+  - 仮想敵訴求       # 〇〇の常識を変える・古い〇〇
+  - 物語訴求         # ビフォーアフター・人生変化
+  - 簡便訴求         # 手軽・ワンクリック・誰でも
+  - 関係性訴求       # 家族・パートナー・職場での承認
+
+# ──────────────────────────────────
+# ポジショニング軸候補プール（医療系含む）
+# ──────────────────────────────────
+positioning_axes_pool:
+  - [価格, 品質]
+  - [手軽さ, 専門性]
+  - [スピード, 確実性]
+  - [侵襲性, 効果持続]                   # 医療系で有効
+  - [短期効果, 根本治療]                 # 医療系
+  - [単発, リピート前提]
+  - [個人購買, 家族購買]
+  - [機能優位, 関係性優位]              # ヒロキ案件で有効
+
+# ──────────────────────────────────
+# K-Means セグメンテーション
+# ──────────────────────────────────
+segmentation:
+  default_k: 10                          # K-Means の k
+  feature_extraction: "embedding+meta"   # 3072D embed + cost/play/digg メタ
+  cluster_naming_via_llm: true
+  min_segment_size: 10
+  segment_attributes:                    # 各セグメントに付与するメタ
+    - n1_attr            # 代表ペルソナ（年齢・職業・悩み）
+    - virtual_enemy      # 仮想敵
+    - winning_axes       # appeal_axes top3
+    - cost_difference_avg
+    - cost_difference_top
+    - competitor_density # 同セグメント内の競合数
+
+# ──────────────────────────────────
+# 良需要セグメント抽出ルール
+# ──────────────────────────────────
+good_demand_rules:
+  - id: high_spend_low_density
+    label: 「消化額上位×競合密度低」=脳内未占拠の良需要
+    condition:
+      cost_difference_avg_min: 50000
+      competitor_density_max: 3
+  - id: emerging_axis
+    label: 「直近30日で出現した新軸」=新興セグメント
+    condition:
+      first_seen_within_days: 30
+      growth_rate_min: 0.5
+  - id: persona_unique_to_skill1
+    label: 「Skill 1 で抽出した暗黙的価値観と一致するセグメント」
+    condition:
+      semantic_match_with_skill1_implicit_values: true
+      match_threshold: 0.65
+
+# ──────────────────────────────────
+# Notion 投入（DB2 + DB3）
+# ──────────────────────────────────
+notion:
+  db2_data_source_id: "<redacted_uuid>"
+  db3_data_source_id: "<redacted_uuid>"
+  bulk_insert_skill: "notion-bulk-insert"
+  preset_db2: "example_agent-demo-loop-db2"        # 既存プリセット流用
+  preset_db3: "example_agent-product-db3"        # 新規追加が必要
+
+output:
+  rag_dir_template: "rag/macro/market/{slug}"
+  knowledge_dir_template: "knowledge/macro/{slug}"
+  source_dir_template: "source/{slug}"
+  hypothesis_prefix: "H-MACRO-SEGMENT-"
+
+# ──────────────────────────────────
+# Skill 1 連携
+# ──────────────────────────────────
+skill1_connection:
+  required_inputs:
+    - rag/macro/products/{slug}/chunks.json       # USP/コアコンピタンスを起点とする
+    - knowledge/macro/{slug}/H-MACRO-PRODUCT-*.md
+    - source/{slug}/competitor_summary.json       # 軽スキャン結果を初期 product_id 集合とする
+  recommend_when_skill1_completed: true           # Skill 1 完了時に offer
+
+evidence_connection:
+  require_product_rag: true
+  require_dpro_live_cr: true
+  require_reference_article_rag_for_article_lp: true
+  past_analysis_role: hypothesis_only
+
+# ──────────────────────────────────
+# degraded mode 検知ルール
+# ──────────────────────────────────
+degraded_rules:
+  - id: under_min_n_items
+    trigger: "DPro 取得件数 < min_n_items (300)"
+    action: "実件数を H-MACRO-SEGMENT に明記、信頼度減点"
+  - id: low_cluster_diversity
+    trigger: "K-Means k=10 でクラスタサイズ最大が全体の80%超"
+    action: "feature_extraction 見直し、メタ重み調整"
+  - id: positioning_axes_undefined
+    trigger: "presets の positioning_axes_pool で適切な軸が選定不能"
+    action: "AskUserQuestion で軸候補をオーナー再提示"

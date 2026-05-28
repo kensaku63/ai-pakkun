@@ -1,0 +1,4 @@
+interface:
+  display_name: "パク流セールスライティング"
+  short_description: "Create, rewrite, and QA Paku-style sales copy"
+  default_prompt: "Use $paku-sales-writing to rewrite this copy with Paku-style sales writing."

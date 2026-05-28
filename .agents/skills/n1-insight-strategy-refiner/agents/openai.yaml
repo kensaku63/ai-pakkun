@@ -1,0 +1,7 @@
+interface:
+  display_name: "N1 Insight Strategy Refiner"
+  short_description: "N1認知と本能インサイトを深掘り"
+  default_prompt: "Use $n1-insight-strategy-refiner to refine this offer from N1 current belief to new cognition, instinct insight, objections, and RAG-ready strategy chunks."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,397 @@
+# short-ad-generator templates
+# Single source of truth for platform profiles, hook taxonomy, QA gates, and script scaffold rules.
+
+schema_version: 1
+
+defaults:
+  language: ja
+  project_slug_fallback: short-ad
+  platform_targets: [tiktok, instagram_reels, youtube_shorts]
+  length_sec: 24
+  pattern_count_n: 4
+  generation_mode: keyframe_i2v_composite
+  fps: 30
+  width: 1080
+  height: 1920
+  output_base_dir: output/short_ads
+
+preflight:
+  command: tools/run_with_gui_env.zsh uv run marag preflight --target-output video_ad --require-openai --require-gemini --require-real-embedding --require-dpro-mcp
+  dpro_policy: mcp_first
+  no_api_key_request: true
+
+model_policy:
+  text_strategy_model: configurable
+  image_model: gpt-image-2
+  video_model: sora-2
+  video_model_pro: sora-2-pro
+  voice_provider: fish_audio
+  voice_model: s2-pro
+  render_default: keyframe_i2v_composite
+  keyframe_image_model: gpt-image-2
+  i2v_provider_default: openai_sora_2_pro
+  supported_i2v_providers: [openai_sora_2, openai_sora_2_pro, runway, veo, luma, kling, pika, sora]
+  source_refresh_required: true
+  source_notes:
+    - Verify current OpenAI image/video model availability before production generation.
+    - Prefer gpt-image-2 for production keyframes when Sora input references must match arbitrary portrait video sizes.
+    - OpenAI Video API supports image references as first-frame guidance for Sora 2 / Sora 2 Pro.
+    - Fish Audio TTS uses https://api.fish.audio/v1/tts with the model header; s2-pro is the recommended production TTS model.
+    - Keep model ids and external I2V provider ids in templates or environment config, not hardcoded production scripts.
+
+generation_modes:
+  remotion_composite:
+    status: draft_only
+    purpose: Deterministic copy/safe-zone review only. Must not be treated as the final video material source for production short ads.
+  keyframe_i2v_composite:
+    status: required_for_production_default
+    purpose: Generate start/end keyframes with GPT Image, animate short clips with a configured image-to-video provider, then assemble text, captions, CTA, audio, and safe zones in Remotion.
+  sora_scene_assets:
+    status: optional
+    purpose: Generate B-roll or scene assets, then composite text and CTA in Remotion.
+  full_ai_video:
+    status: experimental
+    purpose: Full video generation. Requires extra QA because text, CTA, and brand safety are less deterministic.
+
+keyframe_i2v_policy:
+  text_policy: no_baked_text_in_generated_images_or_video
+  recommended_editor: remotion
+  editor_reason: Deterministic Japanese telop/caption/CTA rendering, reusable timeline components, safe-zone QA, and FFmpeg-compatible output.
+  default_clip_sec_range: [3, 6]
+  max_clip_sec: 8
+  keyframes_per_scene: [start, end]
+  image_role:
+    - Lock composition, character, product metaphor, and visual direction.
+    - Do not bake important Japanese ad copy, CTA, numbers, or legal claims into generated images.
+    - Leave clean overlay space inside the platform safe zone for Remotion text.
+  i2v_role:
+    - Animate only short scene clips from approved keyframes.
+    - Preserve subject identity and avoid adding unsupported product claims or competitor names.
+    - Treat provider output as B-roll or scene footage, not as the final ad master.
+    - For OpenAI Sora, use the approved start keyframe as the input_reference and keep any end keyframe as a visual target/reference, not as baked text.
+  remotion_role:
+    - Own all Japanese text, subtitles, CTA, logo placement, safe zones, cuts, timing, and final audio mix.
+    - Use pre-generated Fish Audio voiceover stems, then keep a no-BGM master when TikTok Commercial Music Library or platform-native music will be selected later.
+    - Treat Remotion as the default production compositor; local PIL/FFmpeg renderers are draft/fallback only.
+  provider_adapter_contract:
+    required_inputs:
+      - provider
+      - prompt
+      - start_keyframe_path
+      - end_keyframe_path
+      - duration_sec
+      - aspect_ratio
+      - seed_or_job_id
+    required_outputs:
+      - provider
+      - job_id
+      - status
+      - clip_path
+      - duration_sec
+      - created_at
+      - prompt
+      - source_keyframes
+  voiceover_provider_contract:
+    provider: fish_audio
+    endpoint: https://api.fish.audio/v1/tts
+    required_inputs:
+      - text
+      - reference_id
+      - model
+      - format
+      - prosody
+    required_outputs:
+      - provider
+      - model
+      - reference_id
+      - audio_path
+      - status
+      - created_at
+      - request_id_or_job_id
+  sora_positioning:
+    default_role: optional_scene_asset
+    production_note: Use Sora when it is the best available scene/B-roll generator, but do not rely on it for final Japanese text, CTA, or full-ad deterministic assembly.
+
+platform_profiles:
+  tiktok:
+    label: TikTok In-Feed / Spark-like
+    aspect_ratio: "9:16"
+    width: 1080
+    height: 1920
+    min_resolution: "540x960"
+    recommended_length_sec: [15, 30]
+    max_length_sec: 600
+    hook_window_sec: [0, 3]
+    priority_hook_window_sec: [0, 6]
+    safe_zone:
+      top_px: 220
+      bottom_px: 360
+      left_px: 90
+      right_px: 170
+    creative_rules:
+      - Use vertical 9:16 and sound.
+      - Use native-feeling UGC or creator style.
+      - Put proposition in the first 3 seconds and strong hook in first 6 seconds.
+      - Use concise text overlays, roughly 5-10 words per second.
+      - End with clear CTA.
+  instagram_reels:
+    label: Instagram / Facebook Reels
+    aspect_ratio: "9:16"
+    width: 1080
+    height: 1920
+    min_resolution: "720p"
+    recommended_length_sec: [15, 30]
+    max_length_sec: 90
+    hook_window_sec: [0, 3]
+    safe_zone:
+      top_px: 250
+      bottom_px: 390
+      left_px: 90
+      right_px: 190
+    creative_rules:
+      - Use 9:16 video with audio and key messages in safe zone.
+      - Design for mobile and immersive viewing.
+      - Keep creator/native language when possible.
+  youtube_shorts:
+    label: YouTube Shorts Ads
+    aspect_ratio: "9:16"
+    width: 1080
+    height: 1920
+    min_resolution: "720p"
+    recommended_length_sec: [10, 30]
+    max_length_sec: 60
+    hook_window_sec: [0, 3]
+    cta_overlay_starts_sec:
+      performance_max: 3
+      demand_gen: 3
+      video_view: 10
+      video_reach: 10
+    safe_zone:
+      top_px: 220
+      bottom_px: 420
+      left_px: 90
+      right_px: 190
+    creative_rules:
+      - Use vertical, sound-on assets that feel social-first.
+      - Keep action-oriented ads around 10-30 seconds.
+      - Provide headline and description for CTA overlay where applicable.
+
+required_slots:
+  - { key: project_id, type: string, acquire: [ask, brief], min_len: 1 }
+  - { key: product_id, type: string, acquire: [ask, brief], min_len: 1 }
+  - { key: objective, type: string, acquire: [ask, brief], min_len: 1 }
+  - { key: lp_url, type: url, acquire: [ask, official_lp], pattern: "^https?://" }
+  - { key: platform_targets, type: list, acquire: [default], min_items: 1, enum_ref: platform_profiles }
+  - { key: length_sec, type: int, acquire: [default], range: [6, 60] }
+  - { key: pattern_count_n, type: int, acquire: [default], range: [1, 8] }
+  - { key: dpro_seed, type: structured, acquire: [dpro_mcp, ask], sub_keys: [keywords] }
+  - { key: generation_mode, type: enum, acquire: [default], enum_ref: generation_modes }
+  - { key: forbidden_claims, type: list, acquire: [default] }
+  - { key: brand_policy, type: structured, acquire: [ask, default], sub_keys: [logo_usage, tone, audio_rights] }
+  - { key: owner_confirmed_slots, type: list, acquire: [ask], min_items: 0 }
+
+recommended_strategy_slots:
+  - product_name
+  - priority_demand
+  - n1_profile
+  - existing_belief
+  - new_belief
+  - buying_barrier
+  - core_message
+  - required_proof
+  - cta_label
+
+dpro_mcp_tools:
+  - read_apps_api_v1_apps_get
+  - search_genres_api_v1_genres_get
+  - search_products_with_relevance_api_v1_products_get
+  - get_items_by_rds_api_v1_items_get
+  - search_transition_urls_api_v1_transition_urls_get
+  - read_transition_url_statistics_api_v1_tr_ce213dd6d091
+  - read_transition_url_text_content_api_v1__4ae097bde27b
+
+dpro_query_defaults:
+  media_type: video
+  ad_objective: ACQUISITION
+  preferred_video_shape: 縦長
+  preferred_sort: cost_difference-desc
+  limit_per_query: 50
+  reference_only_fields:
+    - item_id
+    - product_id
+    - advertiser_name
+    - product_name
+    - genre_name
+    - app_name
+    - duration
+    - streaming_period
+    - media_type
+    - video_shape
+    - cost
+    - cost_difference
+    - play_count
+    - play_count_difference
+    - digg_count
+    - transition_url
+    - transition_url_id
+    - production_share_url
+    - thumbnail_url
+    - ad_all_sentence
+
+ad_objective_policy:
+  raw_field: ad_objective
+  default: follow_dpro_ad_objective
+  do_not_auto_convert_awareness_from_transition_type_or_cta: true
+  manual_override_requires:
+    - ad_objective_override
+    - ad_objective_override_reason
+  demo_offer_exception: all_demo_offer_related_items_are_acquisition
+  bridge_input_alias:
+    ad_objective_label: ["獲得", "認知", "ACQUISITION", "AWARENESS"]
+  output_fields:
+    - dpro_ad_objective_raw
+    - canonical_ad_objective
+    - dpro_objective_classification
+
+dpro_proxy_policy:
+  evidence_origin: external_market_observation
+  allowed_uses:
+    - hook_structure
+    - opening_tempo
+    - scene_order
+    - cta_timing
+    - transition_lp_role
+    - market_language_observation
+  forbidden_uses:
+    - direct_sales_proof
+    - cvr_proof
+    - cpa_proof
+    - revenue_proof
+    - no1_claim
+    - competitor_copy_reuse
+  disclaimer: DPro metrics are external market exposure proxies, not direct CVR, CPA, revenue, or sales proof.
+
+hook_taxonomy:
+  - id: problem_in_3sec
+    label: 3秒問題露出
+    dimension: pain
+    opening_line: その悩み、努力不足じゃありません。
+    sales_role: Stop scroll by naming the N1 pain before the product appears.
+  - id: belief_reversal
+    label: 常識反転
+    dimension: cognition
+    opening_line: 実は、最初に変えるべきはそこではありません。
+    sales_role: Break an existing belief and create curiosity.
+  - id: proof_first
+    label: 証拠先出し
+    dimension: proof
+    opening_line: 先に、根拠から見せます。
+    sales_role: Lead with concrete proof, not feature explanation.
+  - id: time_pressure
+    label: 時間損失
+    dimension: urgency
+    opening_line: 後回しにするほど、選択肢は減ります。
+    sales_role: Make delay feel costly without false scarcity.
+  - id: future_scene
+    label: 利用後未来
+    dimension: aspiration
+    opening_line: これが終わった後の毎日を想像してください。
+    sales_role: Show the after-state vividly.
+  - id: hidden_cost
+    label: 見えない損
+    dimension: economics
+    opening_line: 払っているのは、お金だけではありません。
+    sales_role: Reframe the current workaround as expensive.
+  - id: social_mirror
+    label: 同じ人の変化
+    dimension: relation
+    opening_line: 同じ状況の人は、ここで迷っていました。
+    sales_role: Create identification without unsupported testimonial claims.
+  - id: one_path
+    label: 一本道
+    dimension: clarity
+    opening_line: 迷う順番を、ひとつに絞ります。
+    sales_role: Make the next action feel simple.
+
+n_pattern_rules:
+  min_dimensions_used: 3
+  forbid_same_dimension_consecutive: true
+  forbid_duplicate_hook_id: true
+  copy_similarity_threshold: 0.55
+
+scene_templates:
+  - id: hook
+    time_ratio: [0.0, 0.14]
+    sales_role: hook
+    text_max_chars: 24
+  - id: pain_context
+    time_ratio: [0.14, 0.34]
+    sales_role: existing_belief_and_pain
+    text_max_chars: 28
+  - id: belief_shift
+    time_ratio: [0.34, 0.58]
+    sales_role: new_belief
+    text_max_chars: 30
+  - id: proof
+    time_ratio: [0.58, 0.82]
+    sales_role: proof_or_mechanism
+    text_max_chars: 30
+  - id: cta
+    time_ratio: [0.82, 1.0]
+    sales_role: cta
+    text_max_chars: 24
+
+qa_gates:
+  spec_gate:
+    required: true
+    checks: [width_height, aspect_ratio, duration, fps]
+  safe_zone_gate:
+    required: true
+    checks: [text_bbox_inside_safe_zone, cta_inside_safe_zone]
+  ocr_caption_gate:
+    required: true
+    checks: [representative_frame_ocr, subtitle_match]
+  claim_evidence_gate:
+    required: true
+    checks: [claim_has_product_or_owned_evidence, assumption_marked]
+  dpro_misuse_gate:
+    required: true
+    checks: [no_sales_proof_from_dpro, no_competitor_copy_reuse]
+  copy_similarity_gate:
+    required: true
+    checks: [hook_diversity, near_duplicate_copy]
+  hook_diversity_gate:
+    required: true
+    checks: [min_dimensions_used, duplicate_hook_id]
+  audio_rights_gate:
+    required: true
+    checks: [original_or_licensed_audio, no_unverified_music]
+  keyframe_i2v_gate:
+    required: false
+    checks: [start_end_keyframes_declared, no_baked_critical_text, provider_outputs_manifested]
+
+forbidden_claims_default:
+  - 売上No.1
+  - CVR改善保証
+  - CPA削減保証
+  - 必ず成果が出る
+  - 絶対に
+  - 競合より一番
+  - DProで売れている
+  - 消化額が高いから売れている
+
+output_contract:
+  required_files:
+    - brief.json
+    - dpro_query_plan.json
+    - dpro_pattern_report.json
+    - strategy_brief.md
+    - scripts.json
+    - shotlist.json
+    - remotion_props.json
+    - generated_assets_manifest.json
+    - qa_report.json
+    - final_decision.md
+  conditional_required_files:
+    keyframe_i2v_composite:
+      - keyframe_i2v_plan.json

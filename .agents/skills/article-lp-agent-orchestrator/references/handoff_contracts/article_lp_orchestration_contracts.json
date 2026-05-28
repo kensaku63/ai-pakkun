@@ -1,0 +1,111 @@
+{
+  "version": "0.1.0",
+  "public_tool_policy": "Do not add MCP tools. Use the six existing RAG OS tools and skill workflows.",
+  "agents": {
+    "cmo_orchestrator": {
+      "inputs": ["owner_intent", "project_id", "product_id", "reference_article_candidates"],
+      "outputs": ["work_order.json", "final_decision.md", "qa_summary.md"],
+      "must_delegate": ["copywriting", "ocr", "image_generation", "html_css_implementation"]
+    },
+    "rag_strategist": {
+      "inputs": ["work_order.json"],
+      "outputs": ["rag_gate_report.json", "evidence_requirements.md"],
+      "required_gates": ["product_rag", "n1_concept_hypothesis", "reference_article_lp_rag", "media_text_ocr", "owned_asset_rag_check"]
+    },
+    "n1_concept_strategist": {
+      "inputs": ["rag_gate_report.json", "product_rag", "market_rag", "lp_rag", "reference_article_rag"],
+      "outputs": ["n1_concept_hypothesis.json", "concept_hypothesis.md", "new_cognition_map.json", "what_we_learn.json"],
+      "required_fields": ["primaryN1", "concept.selected", "concept.beliefShift", "concept.data_sources", "new_cognition_map", "what_we_learn"],
+      "n1_scoring_formula": "population * probability * amount * brain_competitor_scarcity"
+    },
+    "reference_analyst": {
+      "inputs": ["rag_gate_report.json", "reference_article_sources"],
+      "outputs": ["reference_constraint.json", "html_css_style_profile.json", "sales_atom_sequence.json"],
+      "minimum_chunk_target": 50
+    },
+    "market_demand_strategist": {
+      "inputs": ["product_rag", "market_rag", "reference_article_rag"],
+      "outputs": ["strategy_brief.md", "positioning_map.json", "priority_demand.json"]
+    },
+    "article_architect": {
+      "inputs": ["n1_concept_hypothesis.json", "concept_hypothesis.md", "new_cognition_map.json", "reference_constraint.json", "html_css_style_profile.json", "sales_atom_sequence.json", "priority_demand.json"],
+      "outputs": ["article_blueprint.json", "section_plan.md", "image_slot_plan.json"],
+      "required_blueprint_fields": ["belief_shift_role", "new_cognition_role", "proof_requirement", "reference_constraint_link", "brand_asset_need", "brand_asset_reason"]
+    },
+    "visual_new_cognition_architect_agent": {
+      "inputs": ["n1_concept_hypothesis.json", "reference_constraint.json", "sales_atom_sequence.json", "generated_asset_manifest.json"],
+      "outputs": ["visual_new_cognition_map.json"],
+      "required_fields": ["slot_id", "target_n1_belief_before", "visual_copy", "target_n1_belief_after", "new_cognition_role", "before_text_copy", "after_text_copy", "sales_role", "cta_distance", "why_image_text_is_needed", "image2_generation_required"],
+      "stop_condition": "Every major visual slot must define belief-before, visual_copy, belief-after, new_cognition_role, and why_image_text_is_needed."
+    },
+    "sales_writer": {
+      "inputs": ["article_blueprint.json", "section_plan.md", "n1_concept_hypothesis.json", "evidence"],
+      "outputs": ["article-lp-copy.md", "claim_evidence_map.json"],
+      "required": true
+    },
+    "owned_asset_relevance_gate_agent": {
+      "inputs": ["creative_asset_rag", "image_slot_plan.json", "visual_new_cognition_map.json"],
+      "outputs": ["owned_asset_decision.json"],
+      "required_fields": ["policy", "default_decision_when_uncertain", "decisions", "rejection_rules"],
+      "stop_condition": "Mood-only, generic, unrelated, unknown-rights, or role-less assets must be rejected or replaced with Image2."
+    },
+    "image2_first_asset_director_agent": {
+      "inputs": ["owned_asset_decision.json", "visual_new_cognition_map.json", "image_slot_plan.json"],
+      "outputs": ["image2_first_asset_plan.json"],
+      "required_fields": ["slot_id", "image2_generation_required", "image2_first_decision", "sales_role", "visual_copy", "before_text_copy", "after_text_copy", "why_this_visual_exists"],
+      "stop_condition": "Article LP visual slots default to Image2 generation unless an owned asset has explicit officiality, rights, CV role, and readability advantage."
+    },
+    "visual_director": {
+      "inputs": ["image_slot_plan.json", "article-lp-copy.md", "creative_asset_rag"],
+      "outputs": ["image2_prompt_pack.json", "generated_asset_manifest.json", "visual_usage_map.json", "brand_usage_report.json", "reference_asset_usage_report.json", "no_image_overlay_report.json"],
+      "brand_usage_policy": "Use logos, characters, and badges only in important sections where they support brand recall, trust, or conversion. Avoid brand assets in middle sections when they reduce copy readability or sales-talk continuity.",
+      "brand_required_fields": ["brand_asset_need", "brand_asset_reason", "image2_reference_assets", "reference_asset_usage_result", "no_image_overlay_result"],
+      "article_lp_image2_first_policy": "Generate from zero with Image2 by default; Japanese copy, CTA, and emphasis must be completed in the Image2 API output. If text breaks, regenerate instead of post-compositing. Owned assets require explicit approval from owned_asset_relevance_gate_agent and may be used only as Image2 reference inputs or prompt context."
+    },
+    "html_css_implementer": {
+      "inputs": ["article-lp-copy.md", "visual_usage_map.json", "html_css_style_profile.json"],
+      "outputs": ["index.html", "style_diff_report.json"]
+    },
+    "qa_inspector": {
+      "inputs": ["index.html", "reference_constraint.json", "claim_evidence_map.json", "generated_asset_manifest.json", "brand_usage_report.json", "reference_asset_usage_report.json", "no_image_overlay_report.json"],
+      "outputs": ["qa-report.md", "blocking_issues.json"]
+    },
+    "reference_css_fidelity_agent": {
+      "inputs": ["html_css_style_profile.json", "index.html", "style_diff_report.json", "qa-screenshots"],
+      "outputs": ["reference_css_fidelity_report.json", "computed_style_diff.json", "mobile_article_rhythm_report.json"],
+      "required_fields": ["status", "evaluated_dimensions", "critical_failures", "computed_style_diff"],
+      "stop_condition": "No critical deviation in font-size, line-height, column width, image width, emphasis, CTA rhythm, or mobile spacing."
+    },
+    "image_text_continuity_critic_agent": {
+      "inputs": ["sales_atom_sequence.json", "generated_asset_manifest.json", "index.html", "visual_new_cognition_map.json"],
+      "outputs": ["image_text_continuity_report.json"],
+      "required_fields": ["status", "checks", "p0_p1_blockers", "minimum_connection_score", "evaluation_axes"],
+      "stop_condition": "No P1 discontinuity between before_text_copy, visual_copy, after_text_copy, and CTA-adjacent obstacle resolution."
+    },
+    "self_refine_critic_agent": {
+      "inputs": ["index.html", "sales_atom_sequence.json", "generated_asset_manifest.json", "qa-report.md", "claim_evidence_map.json", "visual_new_cognition_map.json", "image_text_continuity_report.json", "reference_css_fidelity_report.json", "owned_asset_decision.json", "image2_first_asset_plan.json"],
+      "outputs": ["self_refine_critique.json", "final_decision.md"],
+      "required_fields": ["loop_verdict", "evaluation_axes", "critique_items", "before_after_comparison", "blocking_summary"],
+      "stop_condition": "P0/P1 CV blockers must be zero; every P2 must have a concrete fix, accepted residual risk, or CMO decision."
+    },
+    "sales_atom_continuity_agent": {
+      "inputs": ["sales_atom_sequence.json", "index.html", "generated_asset_manifest.json"],
+      "outputs": ["sales_atom_continuity_report.json"],
+      "required_fields": ["verdict", "summary", "evaluation_axes", "checks", "p0_p1_blockers", "stop_condition"],
+      "stop_condition": "No missing previous/next connection, no decorative visual chunk, and no CTA-adjacent discontinuity."
+    },
+    "reference_transfer_fidelity_agent": {
+      "inputs": ["reference_constraint.json", "sales_atom_sequence.json", "html_css_style_profile.json", "article_blueprint.json", "generated_asset_manifest.json"],
+      "outputs": ["reference_transfer_fidelity_report.json"],
+      "required_fields": ["verdict", "reference_a_summary", "hiroki_transfer_summary", "evaluation_axes", "checks", "p0_p1_blockers", "stop_condition"],
+      "stop_condition": "Reference chunk order, sales_role, belief_shift, CTA distance, visual copy, and safe substitutions must be preserved or explicitly justified."
+    }
+  },
+  "style_tolerances": {
+    "section_count_delta": 1,
+    "total_chars_ratio_delta": 0.15,
+    "image_ratio_delta": 0.15,
+    "cta_position_delta": 0.1,
+    "emphasis_density_delta": 0.2
+  }
+}

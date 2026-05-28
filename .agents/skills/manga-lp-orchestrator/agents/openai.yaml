@@ -1,0 +1,4 @@
+display_name: Manga LP Orchestrator
+short_description: DPro YouTube漫画広告台本を抽象化し、Image2だけでキャラ一貫性のある漫画LPを制作する。
+default_prompt: |
+  Use $manga-lp-orchestrator to produce an Image2-only manga LP. Start from DPro YouTube video ad scripts, abstract the winning structure without copying competitor text, generate character sheets first, use them as references for every panel, assemble a vertical image-stack LP, and run provenance, OCR, character consistency, and responsive QA gates before final approval.

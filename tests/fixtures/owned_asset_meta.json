@@ -1,0 +1,7 @@
+{
+  "asset_type": "badge",
+  "file_path": "tests/fixtures/owned-badge.png",
+  "usage_hint": "Use as a trust badge beside proof or CTA blocks.",
+  "reuse_permission": "owned",
+  "best_for": ["proof", "authority", "cta"]
+}

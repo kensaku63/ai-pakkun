@@ -1,0 +1,4 @@
+interface:
+  display_name: "Owned Asset RAG Builder"
+  short_description: "自社素材をOCR/文字起こししてcreative_asset RAGへ投入するためのSkill。"
+  default_prompt: "自社素材フォルダや公式LP素材を分析し、ロゴ・バッジ・画像・動画・PDFをチャンク化してcreative_asset RAGへ投入してください。"

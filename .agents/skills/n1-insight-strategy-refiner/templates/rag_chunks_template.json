@@ -1,0 +1,41 @@
+{
+  "schema_version": "n1_insight_strategy_refiner.rag_chunks.v1",
+  "generated_at": "",
+  "project_id": "",
+  "product_id": "",
+  "domain": "market_strategy",
+  "modality": "n1_insight_strategy",
+  "chunk_count": 0,
+  "chunks": [
+    {
+      "chunk_id": "",
+      "chunk_type": "n1_current_belief",
+      "domain": "market_strategy",
+      "modality": "n1_insight_strategy",
+      "project_id": "",
+      "product_id": "",
+      "text": "",
+      "metadata": {
+        "source_id": "",
+        "source_url": "",
+        "source_type": "creative_hypothesis",
+        "evidence_state": "creative_hypothesis",
+        "claim_safety": "not_outcome_proof",
+        "confidence": "medium",
+        "language": "ja",
+        "target_output": "",
+        "generated_at": ""
+      }
+    }
+  ],
+  "ingest_plan": {
+    "marag_data_dir": "",
+    "domain": "market_strategy",
+    "ownership": "owned_strategy",
+    "modality": "n1_insight_strategy",
+    "embedding_provider": "gemini",
+    "embedding_model": "gemini-embedding-2",
+    "embedding_dim": 3072,
+    "strict": true
+  }
+}
